@@ -3,115 +3,237 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>英語前置詞 完全攻略講座</title>
+<title>英語前置詞 完全攻略講座 🌟</title>
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Noto+Sans+JP:wght@400;700;900&display=swap');
+
   :root {
+    --sky: #E0F4FF;
+    --yellow: #FFF3B0;
+    --mint: #D4F5E9;
+    --pink: #FFE0EE;
+    --lavender: #EDE0FF;
+    --peach: #FFE8D6;
     --blue: #3B82F6;
-    --gold: #F59E0B;
-    --bg: #09090B;
-    --card: #18181B;
-    --border: #27272A;
-    --text: #F4F4F5;
-    --muted: #A1A1AA;
+    --orange: #F97316;
     --green: #22C55E;
+    --purple: #8B5CF6;
     --red: #EF4444;
-    --purple: #A78BFA;
+    --gold: #F59E0B;
+    --text: #1E293B;
+    --muted: #64748B;
+    --white: #FFFFFF;
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--text); font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif; font-size: 15px; line-height: 1.7; }
 
-  /* HEADER */
-  .hero { background: linear-gradient(135deg, #1E3A5F 0%, #0F172A 60%, #1a1008 100%); padding: 60px 20px 50px; text-align: center; border-bottom: 2px solid var(--gold); }
-  .hero h1 { font-size: 2.4rem; font-weight: 900; letter-spacing: 0.05em; }
-  .hero h1 span { color: var(--gold); }
-  .hero p { color: var(--muted); margin-top: 12px; font-size: 1rem; }
-  .hero .badge { display: inline-block; margin-top: 18px; background: var(--gold); color: #000; font-weight: 700; padding: 6px 18px; border-radius: 20px; font-size: 0.85rem; letter-spacing: 0.08em; }
+  body {
+    background: #FFFBF0;
+    background-image:
+      radial-gradient(circle at 10% 20%, #FFE9B1 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, #D4F5E9 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, #E0F4FF 0%, transparent 60%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: 'Nunito', 'Noto Sans JP', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
 
-  /* NAV */
-  .toc { background: var(--card); border: 1px solid var(--border); border-radius: 12px; max-width: 900px; margin: 30px auto; padding: 24px 28px; }
-  .toc h2 { color: var(--gold); font-size: 1rem; font-weight: 700; margin-bottom: 14px; letter-spacing: 0.1em; }
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, #667EEA 0%, #764BA2 50%, #F97316 100%);
+    padding: 60px 20px 70px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-emoji { font-size: 3.5rem; display: block; margin-bottom: 12px; animation: bounce 2s infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .hero h1 { font-size: 2.6rem; font-weight: 900; color: #fff; text-shadow: 0 3px 10px rgba(0,0,0,0.2); position: relative; }
+  .hero h1 span { color: #FFF176; }
+  .hero p { color: rgba(255,255,255,0.9); margin-top: 10px; font-size: 1.05rem; position: relative; }
+  .hero-badges { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; position: relative; }
+  .hero-badge { background: rgba(255,255,255,0.25); backdrop-filter: blur(10px); color: #fff; font-weight: 700; padding: 8px 20px; border-radius: 30px; font-size: 0.85rem; border: 2px solid rgba(255,255,255,0.4); }
+
+  /* ===== TOC ===== */
+  .toc-wrap { max-width: 960px; margin: -30px auto 40px; padding: 0 16px; position: relative; z-index: 10; }
+  .toc { background: #fff; border-radius: 24px; padding: 28px; box-shadow: 0 10px 40px rgba(0,0,0,0.12); }
+  .toc h2 { font-size: 1rem; font-weight: 900; color: var(--purple); margin-bottom: 14px; display: flex; align-items: center; gap: 6px; }
   .toc-grid { display: flex; flex-wrap: wrap; gap: 8px; }
-  .toc-grid a { background: #27272A; color: var(--blue); text-decoration: none; padding: 5px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; border: 1px solid #3F3F46; transition: background 0.2s; }
-  .toc-grid a:hover { background: var(--blue); color: #fff; }
+  .toc-grid a {
+    text-decoration: none; padding: 6px 16px; border-radius: 20px;
+    font-size: 0.85rem; font-weight: 700; transition: all 0.2s;
+    border: 2px solid;
+  }
+  .toc-grid a:nth-child(5n+1) { background:#FFF3B0; color:#B45309; border-color:#FCD34D; }
+  .toc-grid a:nth-child(5n+2) { background:#D4F5E9; color:#065F46; border-color:#6EE7B7; }
+  .toc-grid a:nth-child(5n+3) { background:#E0F4FF; color:#1E40AF; border-color:#93C5FD; }
+  .toc-grid a:nth-child(5n+4) { background:#FFE0EE; color:#9D174D; border-color:#F9A8D4; }
+  .toc-grid a:nth-child(5n)   { background:#EDE0FF; color:#5B21B6; border-color:#C4B5FD; }
+  .toc-grid a:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
 
-  /* SECTION */
-  .section { max-width: 900px; margin: 0 auto 60px; padding: 0 16px; }
+  /* ===== SECTION ===== */
+  .section { max-width: 960px; margin: 0 auto; padding: 0 16px 60px; }
 
-  /* PREP CARD */
-  .prep-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 48px; }
-  .prep-header { display: flex; align-items: center; gap: 20px; padding: 24px 28px; border-bottom: 1px solid var(--border); background: linear-gradient(90deg, #1a2035 0%, var(--card) 100%); }
-  .prep-icon { width: 64px; height: 64px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0; }
-  .prep-title { flex: 1; }
-  .prep-title h2 { font-size: 2rem; font-weight: 900; color: var(--gold); letter-spacing: 0.05em; }
-  .prep-title .meaning { font-size: 1rem; color: var(--muted); margin-top: 2px; }
-  .prep-title .core-image { display: inline-block; margin-top: 6px; background: #1E3A5F; color: var(--blue); font-size: 0.8rem; font-weight: 700; padding: 3px 12px; border-radius: 20px; }
+  /* ===== CARD ===== */
+  .prep-card {
+    background: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    margin-bottom: 40px;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.08);
+    border: 3px solid transparent;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .prep-card:hover { transform: translateY(-4px); box-shadow: 0 16px 50px rgba(0,0,0,0.12); }
+  .prep-card:nth-child(5n+1) { border-color: #FCD34D; }
+  .prep-card:nth-child(5n+2) { border-color: #6EE7B7; }
+  .prep-card:nth-child(5n+3) { border-color: #93C5FD; }
+  .prep-card:nth-child(5n+4) { border-color: #F9A8D4; }
+  .prep-card:nth-child(5n)   { border-color: #C4B5FD; }
+
+  .prep-header {
+    display: flex; align-items: center; gap: 20px; padding: 24px 28px;
+    position: relative; overflow: hidden;
+  }
+  .prep-card:nth-child(5n+1) .prep-header { background: linear-gradient(135deg, #FFFBEB, #FEF3C7); }
+  .prep-card:nth-child(5n+2) .prep-header { background: linear-gradient(135deg, #ECFDF5, #D1FAE5); }
+  .prep-card:nth-child(5n+3) .prep-header { background: linear-gradient(135deg, #EFF6FF, #DBEAFE); }
+  .prep-card:nth-child(5n+4) .prep-header { background: linear-gradient(135deg, #FFF1F2, #FFE4E6); }
+  .prep-card:nth-child(5n)   .prep-header { background: linear-gradient(135deg, #F5F3FF, #EDE9FE); }
+
+  /* Illustration box */
+  .illus {
+    width: 90px; height: 90px; border-radius: 20px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; background: #fff;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    position: relative;
+  }
+  /* SVG diagram inside illustration */
+  .illus svg { width: 70px; height: 70px; }
+
+  .prep-title h2 { font-size: 2.2rem; font-weight: 900; color: var(--text); }
+  .prep-title .meaning { font-size: 1rem; color: var(--muted); margin-top: 2px; font-weight: 700; }
+  .prep-title .core-tag {
+    display: inline-block; margin-top: 8px; font-weight: 900;
+    padding: 4px 14px; border-radius: 20px; font-size: 0.8rem;
+  }
+  .prep-card:nth-child(5n+1) .core-tag { background: #FCD34D; color: #78350F; }
+  .prep-card:nth-child(5n+2) .core-tag { background: #6EE7B7; color: #064E3B; }
+  .prep-card:nth-child(5n+3) .core-tag { background: #93C5FD; color: #1E3A8A; }
+  .prep-card:nth-child(5n+4) .core-tag { background: #F9A8D4; color: #831843; }
+  .prep-card:nth-child(5n)   .core-tag { background: #C4B5FD; color: #3B0764; }
 
   .prep-body { padding: 24px 28px; }
 
-  /* SUB SECTIONS */
-  .sub-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; margin-top: 20px; border-left: 3px solid var(--gold); padding-left: 8px; }
+  /* Sub labels */
+  .sub-label {
+    font-size: 0.75rem; font-weight: 900; letter-spacing: 0.12em;
+    text-transform: uppercase; margin: 18px 0 8px;
+    display: flex; align-items: center; gap: 6px; color: var(--purple);
+  }
   .sub-label:first-child { margin-top: 0; }
+  .sub-label::before { content: ''; display: block; width: 12px; height: 4px; border-radius: 4px; background: var(--purple); }
 
   /* MEANING TAGS */
-  .meanings { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
-  .m-tag { background: #1E3A5F; color: #93C5FD; font-size: 0.85rem; font-weight: 700; padding: 4px 14px; border-radius: 20px; }
+  .meanings { display: flex; flex-wrap: wrap; gap: 8px; }
+  .m-tag {
+    padding: 5px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 700;
+    background: #F1F5F9; color: #334155; border: 2px solid #E2E8F0;
+  }
 
   /* EXAMPLES */
   .examples { display: flex; flex-direction: column; gap: 10px; }
-  .ex { background: #111113; border: 1px solid #27272A; border-radius: 10px; padding: 12px 16px; }
-  .ex .en { color: #E4E4E7; font-size: 0.95rem; }
-  .ex .en b, .ex .en strong { color: var(--gold); }
-  .ex .ja { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+  .ex {
+    background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 14px;
+    padding: 12px 16px; transition: border-color 0.2s;
+  }
+  .ex:hover { border-color: #93C5FD; }
+  .ex .en { color: #1E293B; font-size: 0.95rem; font-weight: 700; }
+  .ex .en b, .ex .en strong { color: #F97316; background: #FFF7ED; padding: 1px 4px; border-radius: 4px; }
+  .ex .ja { color: #64748B; font-size: 0.85rem; margin-top: 4px; }
 
-  /* PHRASES */
-  .phrases { display: flex; flex-direction: column; gap: 8px; }
-  .phrase { background: #0F1E0F; border: 1px solid #1A3A1A; border-radius: 10px; padding: 10px 16px; }
-  .phrase .ph-en { color: var(--green); font-size: 0.9rem; font-weight: 700; }
-  .phrase .ph-ja { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
-  .phrase .ph-ex { color: #D4D4D8; font-size: 0.85rem; margin-top: 4px; font-style: italic; }
-  .phrase .ph-ex b { color: var(--gold); font-style: normal; }
+  /* PHRASE CARDS */
+  .phrases { display: flex; flex-direction: column; gap: 10px; }
+  .phrase {
+    background: linear-gradient(135deg, #F0FDF4, #ECFDF5);
+    border: 2px solid #86EFAC; border-radius: 14px; padding: 12px 16px;
+  }
+  .phrase .ph-en { color: #15803D; font-size: 0.9rem; font-weight: 900; }
+  .phrase .ph-ja { color: #374151; font-size: 0.85rem; margin-top: 2px; font-weight: 700; }
+  .phrase .ph-ex { color: #6B7280; font-size: 0.83rem; margin-top: 5px; font-style: italic; }
+  .phrase .ph-ex b { color: #F97316; font-style: normal; font-weight: 900; }
 
-  /* NOTE BOX */
-  .note { background: #1A0F00; border: 1px solid #78350F; border-radius: 10px; padding: 14px 18px; margin-top: 16px; }
-  .note .note-title { color: var(--gold); font-weight: 700; font-size: 0.82rem; margin-bottom: 6px; }
-  .note p { color: #D6B87A; font-size: 0.87rem; line-height: 1.7; }
-  .note .en { color: #FDE68A; }
+  /* NOTE */
+  .note {
+    background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+    border: 2px solid #FCD34D; border-radius: 14px; padding: 14px 18px; margin-top: 14px;
+  }
+  .note .note-title { color: #92400E; font-weight: 900; font-size: 0.85rem; margin-bottom: 6px; }
+  .note p { color: #78350F; font-size: 0.87rem; }
+  .note span.en { color: #B45309; font-weight: 700; }
 
-  /* COMPARE BOX */
-  .compare { background: #0F0A1E; border: 1px solid #4C1D95; border-radius: 10px; padding: 14px 18px; margin-top: 16px; }
-  .compare .compare-title { color: var(--purple); font-weight: 700; font-size: 0.82rem; margin-bottom: 8px; }
-  .compare-row { display: flex; gap: 12px; margin-top: 8px; }
-  .compare-item { flex: 1; background: #1A1030; border-radius: 8px; padding: 10px 14px; }
-  .compare-item .ci-word { font-weight: 900; color: var(--purple); font-size: 1rem; }
-  .compare-item .ci-desc { color: #C4B5FD; font-size: 0.82rem; margin-top: 4px; }
-  .compare-item .ci-ex { color: var(--muted); font-size: 0.8rem; margin-top: 4px; font-style: italic; }
+  /* COMPARE */
+  .compare {
+    background: linear-gradient(135deg, #F5F3FF, #EDE9FE);
+    border: 2px solid #C4B5FD; border-radius: 14px; padding: 14px 18px; margin-top: 14px;
+  }
+  .compare .compare-title { color: #5B21B6; font-weight: 900; font-size: 0.85rem; margin-bottom: 10px; }
+  .compare-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .compare-item { flex: 1; min-width: 180px; background: #fff; border-radius: 10px; padding: 10px 14px; border: 2px solid #DDD6FE; }
+  .compare-item .ci-word { font-weight: 900; color: #6D28D9; font-size: 1rem; }
+  .compare-item .ci-desc { color: #4B5563; font-size: 0.82rem; margin-top: 3px; }
+  .compare-item .ci-ex { color: #6B7280; font-size: 0.78rem; margin-top: 3px; font-style: italic; }
 
-  /* DIVIDER */
-  .chapter-title { text-align: center; padding: 40px 0 20px; }
-  .chapter-title h2 { font-size: 1.1rem; font-weight: 700; color: var(--muted); letter-spacing: 0.2em; border-bottom: 1px solid var(--border); padding-bottom: 14px; max-width: 700px; margin: 0 auto; }
+  /* CHEAT SHEET */
+  .cheat { background: linear-gradient(135deg, #667EEA, #764BA2); border-radius: 24px; padding: 36px; margin: 0 auto 60px; max-width: 960px; }
+  .cheat h2 { color: #FFF176; font-size: 1.3rem; font-weight: 900; margin-bottom: 24px; text-align: center; }
+  .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 16px; }
+  .cheat-box { background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); border-radius: 16px; padding: 18px; border: 2px solid rgba(255,255,255,0.3); }
+  .cheat-box h3 { color: #FFF176; font-size: 0.95rem; font-weight: 900; margin-bottom: 10px; }
+  .cheat-box p { color: rgba(255,255,255,0.92); font-size: 0.83rem; line-height: 2; }
+  .cheat-box p b { color: #FFF176; }
 
   /* FOOTER */
-  footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); }
+  footer { text-align: center; padding: 40px 20px 50px; }
+  footer p { color: var(--muted); font-size: 0.85rem; }
+  .footer-emoji { font-size: 2rem; margin-bottom: 8px; display: block; }
 
   @media (max-width: 600px) {
-    .hero h1 { font-size: 1.6rem; }
-    .prep-header { flex-direction: column; align-items: flex-start; gap: 10px; }
-    .compare-row { flex-direction: column; }
+    .hero h1 { font-size: 1.8rem; }
+    .prep-header { flex-direction: column; align-items: flex-start; }
+    .illus { width: 70px; height: 70px; font-size: 2rem; }
     .prep-body { padding: 16px; }
+    .cheat { padding: 20px 16px; }
   }
 </style>
 </head>
 <body>
 
+<!-- HERO -->
 <div class="hero">
+  <span class="hero-emoji">📚✨</span>
   <h1>英語前置詞<span>完全攻略</span>講座</h1>
-  <p>基本イメージから熟語・フレーズまで — 29の前置詞を完全制覇</p>
-  <div class="badge">PREPOSITIONS MASTER GUIDE</div>
+  <p>基本イメージから熟語まで — 29の前置詞をマスターしよう！</p>
+  <div class="hero-badges">
+    <div class="hero-badge">🗺️ 29の前置詞</div>
+    <div class="hero-badge">💡 核心イメージ</div>
+    <div class="hero-badge">📝 重要フレーズ</div>
+    <div class="hero-badge">🔄 比較でスッキリ</div>
+  </div>
 </div>
 
-<div style="max-width:900px;margin:0 auto;padding:0 16px;">
+<!-- TOC -->
+<div class="toc-wrap">
   <div class="toc">
-    <h2>INDEX — 前置詞一覧</h2>
+    <h2>🗂️ 前置詞インデックス</h2>
     <div class="toc-grid">
       <a href="#about">ABOUT</a><a href="#above">ABOVE</a><a href="#across">ACROSS</a>
       <a href="#after">AFTER</a><a href="#against">AGAINST</a><a href="#along">ALONG</a>
@@ -129,1554 +251,974 @@
 
 <div class="section">
 
-  <!-- ==================== ABOUT ==================== -->
-  <div class="prep-card" id="about">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#1E3A5F;">⭕</div>
-      <div class="prep-title">
-        <h2>ABOUT</h2>
-        <div class="meaning">〜について・約・およそ</div>
-        <div class="core-image">基本イメージ：まわり / およそ</div>
-      </div>
+<!-- ====== ABOUT ====== -->
+<div class="prep-card" id="about">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="35" cy="35" r="28" fill="none" stroke="#F97316" stroke-width="4" stroke-dasharray="8 4"/>
+        <circle cx="35" cy="35" r="8" fill="#F97316"/>
+        <text x="35" y="68" text-anchor="middle" font-size="9" fill="#92400E" font-weight="bold">まわり</text>
+      </svg>
     </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">about の基本は「まわり」。around と全く同じイメージ。そこから「〜について」「約（だいたい）」が生まれる。</p>
-
-      <div class="sub-label">基本用法</div>
-      <div class="meanings">
-        <span class="m-tag">〜について</span>
-        <span class="m-tag">約・およそ</span>
-        <span class="m-tag">まわりに</span>
-      </div>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">I weigh <b>about</b> 58 kilos.</div>
-          <div class="ja">私の体重はだいたい58キロです。（約・およそ）</div>
-        </div>
-        <div class="ex">
-          <div class="en">Midnight? Gosh, it's <b>about</b> time we went home.</div>
-          <div class="ja">夜中の12時？まあ、そろそろ帰る時間ですね。（近い）</div>
-        </div>
-        <div class="ex">
-          <div class="en">He gave a talk <b>about</b> cats.</div>
-          <div class="ja">彼はネコについてトークをした。（〜について）</div>
-        </div>
-      </div>
-
-      <div class="sub-label">重要フレーズ</div>
-      <div class="phrases">
-        <div class="phrase">
-          <div class="ph-en">be about to do</div>
-          <div class="ph-ja">〜しようとしている・〜しそう</div>
-          <div class="ph-ex">Quick! The train is <b>about to</b> leave. （早く！電車が出発しようとしているよ）</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">beat about the bush</div>
-          <div class="ph-ja">遠回しに言う・要点を避けて話す</div>
-          <div class="ph-ex">Don't <b>beat about the bush</b>. Tell me directly.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">What about ...? / How about ...?</div>
-          <div class="ph-ja">〜はどうですか？（提案・確認）</div>
-          <div class="ph-ex"><b>What about</b> going to karaoke tonight?</div>
-        </div>
-      </div>
-
-      <div class="note">
-        <div class="note-title">💡 POINT：on cats と about cats の違い</div>
-        <p>「a talk <span class="en">on</span> cats」は専門的・学術的なトーク。「a talk <span class="en">about</span> cats」はざっくばらんな内容。aboutの方がカジュアル。</p>
-      </div>
+    <div class="prep-title">
+      <h2>ABOUT 🔵</h2>
+      <div class="meaning">〜について・約・およそ</div>
+      <span class="core-tag">💡 核心：まわり / およそ</span>
     </div>
   </div>
+  <div class="prep-body">
+    <div class="sub-label">基本イメージ</div>
+    <p style="color:#475569;font-size:0.9rem;">「まわり」がコア。around と同じイメージ。「ぐるっとまわる＝だいたい」→ <strong>約・おょそ</strong>、「〜のまわりのこと＝〜について」に発展する。</p>
 
-  <!-- ==================== ABOVE ==================== -->
-  <div class="prep-card" id="above">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#1A2E1A;">⬆️</div>
-      <div class="prep-title">
-        <h2>ABOVE</h2>
-        <div class="meaning">〜の上に・〜を超えて</div>
-        <div class="core-image">基本イメージ：高さが上</div>
-      </div>
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">I weigh <b>about</b> 58 kilos.</div><div class="ja">私の体重はだいたい58キロです。（約・およそ）</div></div>
+      <div class="ex"><div class="en">Midnight? It's <b>about</b> time we went home.</div><div class="ja">夜中12時？そろそろ帰る時間ですね。（近い）</div></div>
+      <div class="ex"><div class="en">He gave a talk <b>about</b> cats.</div><div class="ja">彼はネコについてトークをした。</div></div>
     </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">above は「高さが上」。物理的な高さだけでなく、基準・制限・レベルを上回るときに使う。</p>
 
-      <div class="sub-label">基本用法</div>
-      <div class="meanings">
-        <span class="m-tag">〜の真上に</span>
-        <span class="m-tag">〜より高い</span>
-        <span class="m-tag">〜以上</span>
-      </div>
+    <div class="sub-label">重要フレーズ</div>
+    <div class="phrases">
+      <div class="phrase"><div class="ph-en">🚀 be about to do</div><div class="ph-ja">〜しようとしている・まさに〜しそう</div><div class="ph-ex">Quick! The train is <b>about to</b> leave! （早く！電車が出発しようとしている！）</div></div>
+      <div class="phrase"><div class="ph-en">🌿 beat about the bush</div><div class="ph-ja">遠回しに言う・要点を避ける</div><div class="ph-ex">Don't <b>beat about the bush</b>. Tell me directly.</div></div>
+      <div class="phrase"><div class="ph-en">❓ What about ...? / How about ...?</div><div class="ph-ja">〜はどうですか？（提案・確認）</div><div class="ph-ex"><b>What about</b> going to karaoke tonight?</div></div>
+    </div>
 
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">There's lots of banging coming from the apartment <b>above</b>.</div>
-          <div class="ja">上の部屋からドンドンという音がたくさん聞こえてくる。</div>
-        </div>
-        <div class="ex">
-          <div class="en">Just one drink is enough to be <b>above</b> the legal limit.</div>
-          <div class="ja">飲み一杯だけで法律の制限を超えてしまいます。</div>
-        </div>
-        <div class="ex">
-          <div class="en">She is <b>above</b> average in math.</div>
-          <div class="ja">彼女は数学が平均以上です。</div>
-        </div>
-      </div>
+    <div class="note"><div class="note-title">💡 on cats vs about cats</div><p>「a talk <span class="en">on</span> cats」＝専門的・学術的。「a talk <span class="en">about</span> cats」＝ざっくばらんな内容。aboutの方がカジュアル。</p></div>
+  </div>
+</div>
 
-      <div class="sub-label">重要フレーズ</div>
-      <div class="phrases">
-        <div class="phrase">
-          <div class="ph-en">above all</div>
-          <div class="ph-ja">何よりも・とりわけ・最も大切なのは</div>
-          <div class="ph-ex"><b>Above all</b>, relax and enjoy yourself.</div>
-        </div>
-      </div>
-
-      <div class="compare">
-        <div class="compare-title">🔄 ABOVE vs OVER の違い</div>
-        <div class="compare-row">
-          <div class="compare-item">
-            <div class="ci-word">ABOVE</div>
-            <div class="ci-desc">真上・高さが上（接触しない）</div>
-            <div class="ci-ex">the apartment above（真上のアパート）</div>
-          </div>
-          <div class="compare-item">
-            <div class="ci-word">OVER</div>
-            <div class="ci-desc">覆いかぶさる・動きを伴う</div>
-            <div class="ci-ex">a bridge over the river（川の上の橋）</div>
-          </div>
-        </div>
-      </div>
+<!-- ====== ABOVE ====== -->
+<div class="prep-card" id="above">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="52" width="50" height="6" rx="3" fill="#6EE7B7"/>
+        <circle cx="35" cy="25" r="12" fill="#10B981"/>
+        <line x1="35" y1="40" x2="35" y2="50" stroke="#10B981" stroke-width="3" stroke-dasharray="4 3"/>
+        <text x="35" y="68" text-anchor="middle" font-size="8.5" fill="#065F46" font-weight="bold">高さが上</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>ABOVE ⬆️</h2>
+      <div class="meaning">〜の上に・〜を超えて</div>
+      <span class="core-tag">💡 核心：高さが上（接触しない）</span>
     </div>
   </div>
-
-  <!-- ==================== ACROSS ==================== -->
-  <div class="prep-card" id="across">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#1E1A3A;">✚</div>
-      <div class="prep-title">
-        <h2>ACROSS</h2>
-        <div class="meaning">〜を横切って・〜の向こう側に</div>
-        <div class="core-image">基本イメージ：十字 / 横切る</div>
-      </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">There's lots of banging from the apartment <b>above</b>.</div><div class="ja">上の部屋からドンドンうるさい音がする。</div></div>
+      <div class="ex"><div class="en">Just one drink is enough to be <b>above</b> the legal limit.</div><div class="ja">一杯だけで法律の制限を超えてしまう。</div></div>
     </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">acrossは「横切る」。十字（cross）がイメージ。線や面を横断するとき・向こう側にあるときに使う。</p>
+    <div class="sub-label">重要フレーズ</div>
+    <div class="phrases">
+      <div class="phrase"><div class="ph-en">⭐ above all</div><div class="ph-ja">何よりも・とりわけ</div><div class="ph-ex"><b>Above all</b>, relax and enjoy yourself.</div></div>
+    </div>
+    <div class="compare"><div class="compare-title">🔄 ABOVE vs OVER</div><div class="compare-row"><div class="compare-item"><div class="ci-word">ABOVE ⬆️</div><div class="ci-desc">真上・高さが上（接触しない）</div><div class="ci-ex">the apartment above</div></div><div class="compare-item"><div class="ci-word">OVER 🌉</div><div class="ci-desc">覆いかぶさる・動きを伴う</div><div class="ci-ex">a bridge over the river</div></div></div></div>
+  </div>
+</div>
 
-      <div class="sub-label">基本用法</div>
-      <div class="meanings">
-        <span class="m-tag">横切って</span>
-        <span class="m-tag">〜の向こうに</span>
-        <span class="m-tag">全体に広がって</span>
-      </div>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">They swam <b>across</b> the river.</div>
-          <div class="ja">彼らは川を泳いで渡った。</div>
-        </div>
-        <div class="ex">
-          <div class="en">There's a convenience store just <b>across</b> the street.</div>
-          <div class="ja">通りのすぐ向こうにコンビニがあります。</div>
-        </div>
-        <div class="ex">
-          <div class="en">I rode my motorbike <b>across</b> South America.</div>
-          <div class="ja">私はバイクで南アメリカを横断した。（一中）</div>
-        </div>
-      </div>
-
-      <div class="sub-label">重要フレーズ</div>
-      <div class="phrases">
-        <div class="phrase">
-          <div class="ph-en">come across</div>
-          <div class="ph-ja">偶然出会う・〜な印象を与える</div>
-          <div class="ph-ex">I <b>came across</b> my graduation album this morning. （今日の午前中、卒業アルバムを偶然見つけた）</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">run across</div>
-          <div class="ph-ja">偶然出会う</div>
-          <div class="ph-ex">I <b>ran across</b> Terry in town today.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">across the board</div>
-          <div class="ph-ja">全体的に・全面的に</div>
-          <div class="ph-ex">The economic crisis has hit businesses <b>across the board</b>.</div>
-        </div>
-      </div>
+<!-- ====== ACROSS ====== -->
+<div class="prep-card" id="across">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <line x1="5" y1="35" x2="65" y2="35" stroke="#60A5FA" stroke-width="5" stroke-linecap="round"/>
+        <polygon points="55,25 65,35 55,45" fill="#2563EB"/>
+        <line x1="35" y1="5" x2="35" y2="65" stroke="#60A5FA" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
+        <text x="35" y="10" text-anchor="middle" font-size="8" fill="#1E40AF" font-weight="bold">横切る</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>ACROSS ✚</h2>
+      <div class="meaning">〜を横切って・向こう側に</div>
+      <span class="core-tag">💡 核心：十字／横切る</span>
     </div>
   </div>
-
-  <!-- ==================== AFTER ==================== -->
-  <div class="prep-card" id="after">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#1A1810;">⏩</div>
-      <div class="prep-title">
-        <h2>AFTER</h2>
-        <div class="meaning">〜の後・〜を追って</div>
-        <div class="core-image">基本イメージ：後ろから→ついていく</div>
-      </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">They swam <b>across</b> the river.</div><div class="ja">彼らは川を泳いで渡った。</div></div>
+      <div class="ex"><div class="en">There's a convenience store just <b>across</b> the street.</div><div class="ja">通りのすぐ向こうにコンビニがある。</div></div>
+      <div class="ex"><div class="en">I rode my motorbike <b>across</b> South America.</div><div class="ja">バイクで南アメリカを横断した。</div></div>
     </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">afterは「後ろから→ついていく」イメージ。時間的な「〜の後」だけでなく、追いかける・模倣するという意味も持つ。</p>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">This is a painting <b>after</b> Picasso.</div>
-          <div class="ja">これはピカソの絵風に模写した絵です。（模倣）</div>
-        </div>
-        <div class="ex">
-          <div class="en">Can you look <b>after</b> my son while I'm away?</div>
-          <div class="ja">私が外出中、息子の世話をしてもらえますか？</div>
-        </div>
-        <div class="ex">
-          <div class="en">The police are <b>after</b> him.</div>
-          <div class="ja">警察が彼を追いかけている。</div>
-        </div>
-      </div>
-
-      <div class="sub-label">重要フレーズ</div>
-      <div class="phrases">
-        <div class="phrase">
-          <div class="ph-en">look after</div>
-          <div class="ph-ja">〜の世話をする</div>
-          <div class="ph-ex">Could you <b>look after</b> my dog this weekend?</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">name ... after</div>
-          <div class="ph-ja">〜にちなんで名付ける</div>
-          <div class="ph-ex">We <b>named</b> our daughter <b>after</b> her grandmother.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">take after</div>
-          <div class="ph-ja">（親に）似ている</div>
-          <div class="ph-ex">Do you <b>take after</b> your Mom or your Dad?</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">ask after / inquire after</div>
-          <div class="ph-ja">〜の様子を尋ねる</div>
-          <div class="ph-ex">She <b>asked after</b> you at school today.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== AGAINST ==================== -->
-  <div class="prep-card" id="against">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#2A1010;">❌</div>
-      <div class="prep-title">
-        <h2>AGAINST</h2>
-        <div class="meaning">〜に対して・〜に反対して</div>
-        <div class="core-image">基本イメージ：向かい合う力 / 反対</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">againstは「向かい合う力がかかっている」イメージ。そこから「反対・逆対」「ぶつかって（もたれる）」「備えて」という意味が派生する。</p>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">He tripped and hit his head <b>against</b> a desk.</div>
-          <div class="ja">彼はつまずいて机に頭をぶつけた。（ぶつかる）</div>
-        </div>
-        <div class="ex">
-          <div class="en">He's been <b>against</b> the plan from the first moment he saw me.</div>
-          <div class="ja">彼は最初に会った時からずっとその計画に反対している。</div>
-        </div>
-        <div class="ex">
-          <div class="en">Save money <b>against</b> a rainy day.</div>
-          <div class="ja">いざというときのためにお金を貯めておきなさい。（備えて）</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== ALONG ==================== -->
-  <div class="prep-card" id="along">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#0F1E10;">➡️</div>
-      <div class="prep-title">
-        <h2>ALONG</h2>
-        <div class="meaning">〜に沿って</div>
-        <div class="core-image">基本イメージ：細長いものに沿う</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">alongは「細長いものに沿う」イメージ。道・川・海岸など細長い形のものに沿って進む感じ。</p>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">I took my dog for a walk <b>along</b> the beach.</div>
-          <div class="ja">私は犬をビーチに沿って散歩させた。</div>
-        </div>
-        <div class="ex">
-          <div class="en">There's an excellent restaurant <b>along</b> this street.</div>
-          <div class="ja">この道沿いに素晴らしいレストランがある。</div>
-        </div>
-      </div>
-
-      <div class="sub-label">重要フレーズ</div>
-      <div class="phrases">
-        <div class="phrase">
-          <div class="ph-en">all along</div>
-          <div class="ph-ja">最初からずっと</div>
-          <div class="ph-ex">You knew <b>all along</b> who was cyberbullying me, didn't you?</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">get along (with)</div>
-          <div class="ph-ja">〜と仲良くやっていく</div>
-          <div class="ph-ex">How are you getting <b>along</b> with your new school?</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== AMONG ==================== -->
-  <div class="prep-card" id="among">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#1E1A1A;">👥</div>
-      <div class="prep-title">
-        <h2>AMONG</h2>
-        <div class="meaning">〜の中に・〜のあいだに</div>
-        <div class="core-image">基本イメージ：ごちゃごちゃした集団の中</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">among は「ごちゃごちゃした集団の中」。3つ以上のものの「中に」という感覚。明確な2者間はbetweenを使う。</p>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">It'll be tough to spot her <b>among</b> all these people.</div>
-          <div class="ja">この人たちの中で彼女を見つけるのは難しいだろう。</div>
-        </div>
-        <div class="ex">
-          <div class="en">He is <b>among</b> the best golfers in the world.</div>
-          <div class="ja">彼は世界最高のゴルファーの一人だ。</div>
-        </div>
-        <div class="ex">
-          <div class="en">He fell <b>among</b> criminals during the economic crisis.</div>
-          <div class="ja">彼は景気危機の際に犯罪者の仲間に落ちた。</div>
-        </div>
-      </div>
-
-      <div class="compare">
-        <div class="compare-title">🔄 BETWEEN vs AMONG の違い</div>
-        <div class="compare-row">
-          <div class="compare-item">
-            <div class="ci-word">BETWEEN</div>
-            <div class="ci-desc">2者間（明確に区別）</div>
-            <div class="ci-ex">There are 2 monkeys <b>between</b> the trees.（木と木のあいだに2匹）</div>
-          </div>
-          <div class="compare-item">
-            <div class="ci-word">AMONG</div>
-            <div class="ci-desc">集団の中（ごちゃごちゃ）</div>
-            <div class="ci-ex">There are 2 monkeys <b>among</b> the trees.（木の中に2匹が混じっている）</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== AROUND ==================== -->
-  <div class="prep-card" id="around">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#1E1A1A;">🔄</div>
-      <div class="prep-title">
-        <h2>AROUND / ROUND</h2>
-        <div class="meaning">〜のまわりに・約</div>
-        <div class="core-image">基本イメージ：まわり / 約・およそ</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">around は「まわり」。about と同じイメージ（まわり）から「約・およそ」の意味も持つ。</p>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">We sat <b>around</b> the kotatsu to keep warm.</div>
-          <div class="ja">私たちは暖かくするためにこたつの周りに座った。</div>
-        </div>
-        <div class="ex">
-          <div class="en">We got back <b>around</b> midnight.</div>
-          <div class="ja">私たちは夜中の12時ごろ帰宅した。（約）</div>
-        </div>
-      </div>
-
-      <div class="sub-label">重要フレーズ</div>
-      <div class="phrases">
-        <div class="phrase">
-          <div class="ph-en">get around</div>
-          <div class="ph-ja">（問題を）回避する・うまく解決する</div>
-          <div class="ph-ex">Most kids know how to get <b>around</b> their parents!</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">get around to doing</div>
-          <div class="ph-ja">〜する時間ができる・やっと〜する</div>
-          <div class="ph-ex">I finally got <b>around to</b> cleaning my room.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== AT ==================== -->
-  <div class="prep-card" id="at">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#1A1E2A;">📍</div>
-      <div class="prep-title">
-        <h2>AT</h2>
-        <div class="meaning">〜で・〜に・〜を（点を指す）</div>
-        <div class="core-image">基本イメージ：点</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">at のイメージは「点」。場所（一点）・時刻（一点）・速度・価格など、ある一点を示すときに使う。</p>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">I got ripped off <b>at</b> that restaurant.</div>
-          <div class="ja">あのレストランでぼったくられた。（場所）</div>
-        </div>
-        <div class="ex">
-          <div class="en">He was driving <b>at</b> 120kph when he crashed.</div>
-          <div class="ja">彼は衝突したとき時速120キロで運転していた。（速度）</div>
-        </div>
-        <div class="ex">
-          <div class="en">You become an adult <b>at</b> 20 in Japan.</div>
-          <div class="ja">日本では20歳で成人になります。（年齢の一点）</div>
-        </div>
-        <div class="ex">
-          <div class="en">I woke up <b>at</b> 7.</div>
-          <div class="ja">7時に起きた。（時刻の一点）</div>
-        </div>
-      </div>
-
-      <div class="sub-label">重要フレーズ</div>
-      <div class="phrases">
-        <div class="phrase">
-          <div class="ph-en">at once</div>
-          <div class="ph-ja">すぐに / 同時に</div>
-          <div class="ph-ex">Come back <b>at once</b>! （すぐに戻りなさい！）</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">at times</div>
-          <div class="ph-ja">時々（= sometimes）</div>
-          <div class="ph-ex">The doctor will see you one <b>at a time</b>.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">at first / at last</div>
-          <div class="ph-ja">最初は / ついに・やっと</div>
-          <div class="ph-ex"><b>At first</b>, the baby fell asleep, but <b>at last</b> it woke up.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">at best / at least / at most / at worst</div>
-          <div class="ph-ja">せいぜい / 少なくとも / せいぜい多くて / 最悪の場合</div>
-          <div class="ph-ex"><b>At worst</b>, she'll fail. <b>At best</b>, she'll get a C.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">at present</div>
-          <div class="ph-ja">現在のところ</div>
-          <div class="ph-ex">The situation <b>at present</b> is hopeless.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">look at / laugh at / be good at</div>
-          <div class="ph-ja">〜を見る / 〜を笑う / 〜が得意</div>
-          <div class="ph-ex">She is really <b>good at</b> English. She is <b>not</b> a genius <b>at all</b>.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== BEFORE ==================== -->
-  <div class="prep-card" id="before">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#1A1E2A;">1️⃣</div>
-      <div class="prep-title">
-        <h2>BEFORE</h2>
-        <div class="meaning">〜の前に・〜より先に</div>
-        <div class="core-image">基本イメージ：順序が前</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">beforeは「順序が前」。時間的な前・順番の前、どちらにも使える。</p>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">I often go jogging <b>before</b> breakfast.</div>
-          <div class="ja">私はよく朝食前にジョギングをする。（時間が前）</div>
-        </div>
-        <div class="ex">
-          <div class="en">Ladies <b>before</b> gentlemen.</div>
-          <div class="ja">紳士の前に女性。（順序が前）</div>
-        </div>
-        <div class="ex">
-          <div class="en">The police officer spoke <b>before</b> the entire school.</div>
-          <div class="ja">警察官は学校全体の前で話した。（人の前で）</div>
-        </div>
-      </div>
-
-      <div class="compare">
-        <div class="compare-title">🔄 BEFORE vs IN FRONT OF</div>
-        <div class="compare-row">
-          <div class="compare-item">
-            <div class="ci-word">BEFORE</div>
-            <div class="ci-desc">時間的な前・順序の前（場所にも使えるが、主に時間）</div>
-            <div class="ci-ex">Wait for me in front of the theater. （劇場の前で待って）※場所はin front ofが自然</div>
-          </div>
-          <div class="compare-item">
-            <div class="ci-word">IN FRONT OF</div>
-            <div class="ci-desc">場所の前（物理的な位置）</div>
-            <div class="ci-ex">Students have their whole lives <b>before</b> them.（学生たちの前には人生の全てがある）※beforeでOK</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== BEHIND ==================== -->
-  <div class="prep-card" id="behind">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#1A1010;">🔙</div>
-      <div class="prep-title">
-        <h2>BEHIND</h2>
-        <div class="meaning">〜の後ろに・〜に遅れて</div>
-        <div class="core-image">基本イメージ：後ろに・遅れて</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">My cat loves to hide <b>behind</b> the curtains.</div>
-          <div class="ja">私の猫はカーテンの後ろに隠れるのが大好き。（後ろに）</div>
-        </div>
-        <div class="ex">
-          <div class="en">I have no idea what's <b>behind</b> his change of attitude.</div>
-          <div class="ja">彼の態度が変わったことの裏に何があるのかわからない。（背後に）</div>
-        </div>
-        <div class="ex">
-          <div class="en">I'm always <b>behind</b> with my homework.</div>
-          <div class="ja">私はいつも宿題が遅れている。（遅れている）</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== BETWEEN ==================== -->
-  <div class="prep-card" id="between">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#1A1A2A;">↔️</div>
-      <div class="prep-title">
-        <h2>BETWEEN</h2>
-        <div class="meaning">〜のあいだに（2者間）</div>
-        <div class="core-image">基本イメージ：2者間に挟まれた「あいだ」</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">betweenは2者間の「あいだ」。典型的には「だ」で区切られる2者間。6人でも、明確に区別できれば between が使える。</p>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">Let's share the responsibilities <b>between</b> the six of us.</div>
-          <div class="ja">6人で責任を分担しよう。（6人だがbetweenでOK）</div>
-        </div>
-        <div class="ex">
-          <div class="en"><b>Between</b> you and me, I don't like him at all.</div>
-          <div class="ja">ここだけの話だけど、私は彼が全然好きじゃない。</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== BEYOND ==================== -->
-  <div class="prep-card" id="beyond">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#101A10;">🌅</div>
-      <div class="prep-title">
-        <h2>BEYOND</h2>
-        <div class="meaning">〜を越えて・〜の向こうに</div>
-        <div class="core-image">基本イメージ：遠い向こうを越えて</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">The ship disappeared <b>beyond</b> the horizon.</div>
-          <div class="ja">船は地平線の向こうに消えた。</div>
-        </div>
-      </div>
-
-      <div class="sub-label">重要フレーズ</div>
-      <div class="phrases">
-        <div class="phrase">
-          <div class="ph-en">beyond description / comprehension / repair / recognition / doubt</div>
-          <div class="ph-ja">言葉では表現できない / 理解を超えた / 修理不能 / 見る影もない / 疑う余地がない</div>
-          <div class="ph-ex">My old school has changed <b>beyond recognition</b>. （母校は見る影もなく変わっていた）</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== BY ==================== -->
-  <div class="prep-card" id="by">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#1A1A10;">🔧</div>
-      <div class="prep-title">
-        <h2>BY</h2>
-        <div class="meaning">〜によって・近く・〜までに</div>
-        <div class="core-image">基本イメージ：そばに・手段</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">byは「そばに→通過・手段・期限」まで幅広く使う。「近く・そば」が基本。</p>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">I know a great coffee shop <b>by</b> my office.</div>
-          <div class="ja">職場の近くに素晴らしいカフェを知っている。（近く）</div>
-        </div>
-        <div class="ex">
-          <div class="en">I go to school <b>by</b> bicycle.</div>
-          <div class="ja">自転車で学校へ行く。（手段）</div>
-        </div>
-        <div class="ex">
-          <div class="en">I got on the plane <b>by</b> London.</div>
-          <div class="ja">ロンドン行きの飛行機に乗った。</div>
-        </div>
-        <div class="ex">
-          <div class="en">If I'm not back <b>by</b> 10 p.m., my parents will kill me!</div>
-          <div class="ja">夜の10時までに戻らないと、親に怒られる！（〜までに）</div>
-        </div>
-      </div>
-
-      <div class="sub-label">重要フレーズ</div>
-      <div class="phrases">
-        <div class="phrase">
-          <div class="ph-en">by the way</div>
-          <div class="ph-ja">ところで（話題転換）</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">by chance / by accident / by mistake</div>
-          <div class="ph-ja">偶然に / 事故で / 間違えて</div>
-          <div class="ph-ex">I met Asami <b>by chance</b> in Harajuku.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">side by side / step by step / little by little</div>
-          <div class="ph-ja">並んで / 一歩一歩 / 少しずつ</div>
-          <div class="ph-ex">My TOEIC score is improving <b>little by little</b>.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">by hand / by means of / by way of</div>
-          <div class="ph-ja">手で / 〜によって / 〜を経由して・〜として</div>
-          <div class="ph-ex">This carpet was made <b>by hand</b>.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">pass by</div>
-          <div class="ph-ja">通り過ぎる</div>
-          <div class="ph-ex">I just sat watching the people passing <b>by</b>.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">come by / drop by</div>
-          <div class="ph-ja">立ち寄る</div>
-          <div class="ph-ex">I'll <b>drop by</b> for a coffee tomorrow.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== DURING ==================== -->
-  <div class="prep-card" id="during">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#101A1A;">⏱️</div>
-      <div class="prep-title">
-        <h2>DURING</h2>
-        <div class="meaning">〜のあいだに（期間の中で起こること）</div>
-        <div class="core-image">基本イメージ：期間の中で起こること</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">duringは「ある特定の期間の中で何かが起こること」。forは期間の長さ（3週間など）、duringは既知の期間の「中」。</p>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">I had a part-time job <b>during</b> the holidays.</div>
-          <div class="ja">休暇のあいだにバイトをしていた。（休暇という特定期間の中）</div>
-        </div>
-        <div class="ex">
-          <div class="en">I had a part-time job <b>during</b> my lecture.</div>
-          <div class="ja">講義のあいだに（木の葉のあいだにバイト）</div>
-        </div>
-      </div>
-
-      <div class="compare">
-        <div class="compare-title">🔄 FOR vs DURING</div>
-        <div class="compare-row">
-          <div class="compare-item">
-            <div class="ci-word">FOR</div>
-            <div class="ci-desc">期間の長さを表す（3週間・2時間など数字が来る）</div>
-            <div class="ci-ex">I did volunteer work <b>for</b> 3 weeks.</div>
-          </div>
-          <div class="compare-item">
-            <div class="ci-word">DURING</div>
-            <div class="ci-desc">特定・既知の期間の中（夏・休日・会議など）</div>
-            <div class="ci-ex">I did volunteer work <b>during</b> the summer.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== FOR ==================== -->
-  <div class="prep-card" id="for">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#0F1E10;">🎯</div>
-      <div class="prep-title">
-        <h2>FOR</h2>
-        <div class="meaning">〜のために・〜に向かって</div>
-        <div class="core-image">基本イメージ：向かって・ために</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">forの基本は「〜に向かって」。目標・目的・受け手・理由・期間などに使う。</p>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">The train left <b>for</b> Osaka.</div>
-          <div class="ja">電車は大阪に向かって出発した。（方向）</div>
-        </div>
-        <div class="ex">
-          <div class="en">I've been at this school <b>for</b> 3 years.</div>
-          <div class="ja">私はこの学校に3年間います。（期間）</div>
-        </div>
-        <div class="ex">
-          <div class="en">I'm dying <b>for</b> an ice-cold drink.</div>
-          <div class="ja">キンキンに冷えた飲み物が欲しくて死にそう。（切望）</div>
-        </div>
-      </div>
-
-      <div class="sub-label">重要フレーズ</div>
-      <div class="phrases">
-        <div class="phrase">
-          <div class="ph-en">care for / feel for / pay for / send for / stand for</div>
-          <div class="ph-ja">世話をする / 同情する / 払う / 呼びに行く / 〜を意味する・支持する</div>
-          <div class="ph-ex">My parents pay <b>for</b> my education. Quick! Send <b>for</b> a doctor!</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">What does ASEAN stand for?</div>
-          <div class="ph-ja">ASEANは何の略ですか？</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">for a rainy day</div>
-          <div class="ph-ja">いざというときのために</div>
-          <div class="ph-ex">Let's keep this money <b>for a rainy day</b>.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">look for / search for / wait for</div>
-          <div class="ph-ja">〜を探す / 〜を探す / 〜を待つ</div>
-          <div class="ph-ex">I'm <b>looking for</b> my locker key.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">What ... for?</div>
-          <div class="ph-ja">何のために？なぜ？</div>
-          <div class="ph-ex">What did you say that <b>for</b>?（なんでそんなことを言ったの？）</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">prepare for / get ready for</div>
-          <div class="ph-ja">〜の準備をする</div>
-          <div class="ph-ex">I have to <b>prepare for</b> my school trip to Kyoto.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">be responsible for</div>
-          <div class="ph-ja">〜に責任がある</div>
-          <div class="ph-ex">My Dad is <b>responsible for</b> discipline.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== FROM ==================== -->
-  <div class="prep-card" id="from">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#1A1010;">🚀</div>
-      <div class="prep-title">
-        <h2>FROM</h2>
-        <div class="meaning">〜から・〜より</div>
-        <div class="core-image">基本イメージ：起点から離れる</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">fromの基本は「起点・出発点から離れる」動き。場所・時間・原因・材料の起点を表す。</p>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">Our flight leaves <b>from</b> Terminal 2.</div>
-          <div class="ja">私たちの便はターミナル2から出発します。</div>
-        </div>
-        <div class="ex">
-          <div class="en">Cheese is made <b>from</b> milk.</div>
-          <div class="ja">チーズは牛乳から作られる。（原料・材料）</div>
-        </div>
-        <div class="ex">
-          <div class="en">I can't tell diet coke <b>from</b> ordinary coke.</div>
-          <div class="ja">ダイエットコーラと普通のコーラを区別できない。</div>
-        </div>
-      </div>
-
-      <div class="sub-label">重要フレーズ</div>
-      <div class="phrases">
-        <div class="phrase">
-          <div class="ph-en">hear from</div>
-          <div class="ph-ja">〜から連絡がある</div>
-          <div class="ph-ex">Have you heard <b>from</b> Kazue recently?</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">far from</div>
-          <div class="ph-ja">〜から遠い・〜どころか</div>
-          <div class="ph-ex"><b>Far from</b> being safe, this area is actually very dangerous.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">prevent A from B / refrain from</div>
-          <div class="ph-ja">AがBするのを防ぐ / 〜を控える</div>
-          <div class="ph-ex">My broken arm <b>prevented</b> me <b>from</b> taking part in the final.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">judging from</div>
-          <div class="ph-ja">〜から判断すると</div>
-          <div class="ph-ex"><b>Judging from</b> your face, I guess you don't pass the test.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== IN ==================== -->
-  <div class="prep-card" id="in">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#101A1A;">📦</div>
-      <div class="prep-title">
-        <h2>IN</h2>
-        <div class="meaning">〜の中に・〜に（容器・空間・期間）</div>
-        <div class="core-image">基本イメージ：容器の中に</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">inのイメージは「容器の中」。場所（部屋・街・国）・時間（〜後・〜のうちに）・状態・手段（言語）などに幅広く使う。</p>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">There's ice cream <b>in</b> the fridge.</div>
-          <div class="ja">冷蔵庫の中にアイスクリームがあります。（容器の中）</div>
-        </div>
-        <div class="ex">
-          <div class="en">I'll be back <b>in</b> 5 days.</div>
-          <div class="ja">5日後に戻ります。（〜後）</div>
-        </div>
-        <div class="ex">
-          <div class="en">I can swim 50 meters <b>in</b> less than 22 seconds.</div>
-          <div class="ja">22秒以内に50メートル泳げる。（〜以内）</div>
-        </div>
-        <div class="ex">
-          <div class="en">I'm really interested <b>in</b> photography.</div>
-          <div class="ja">私は写真撮影にとても興味があります。（関心の対象）</div>
-        </div>
-      </div>
-
-      <div class="note">
-        <div class="note-title">💡 in 5 days vs in 5 days' time</div>
-        <p>「<span class="en">in 5 days</span>」は「5日後」。「5日後から先」という意味ではなく「今から5日でそこに到達する」という感覚。afterを使うと「5日が経過してから」に。</p>
-      </div>
-
-      <div class="sub-label">重要フレーズ</div>
-      <div class="phrases">
-        <div class="phrase">
-          <div class="ph-en">fill in / hand in / give in</div>
-          <div class="ph-ja">（空欄を）記入する / 提出する / 諦める</div>
-          <div class="ph-ex">All students must <b>fill in</b> this questionnaire. Please <b>hand in</b> your assignment by Friday.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">break in / drop in</div>
-          <div class="ph-ja">押し入る / 立ち寄る</div>
-          <div class="ph-ex">Someone broke <b>in</b> and stole my computer. <b>Drop in</b> for a coffee anytime!</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">believe in</div>
-          <div class="ph-ja">〜の存在を信じる・〜を信頼する</div>
-          <div class="ph-ex">I <b>believe in</b> him.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">consist in / lie in</div>
-          <div class="ph-ja">〜にある・〜に存在する</div>
-          <div class="ph-ex">The solution to bullying <b>lies in</b> communication.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== INTO ==================== -->
-  <div class="prep-card" id="into">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#101A1A;">➡️📦</div>
-      <div class="prep-title">
-        <h2>INTO</h2>
-        <div class="meaning">〜の中へ・〜に変わって</div>
-        <div class="core-image">基本イメージ：内部への移動・変化</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">intoは「外から内部への移動」「変化」がイメージ。inは「中にある状態」、intoは「中へ向かう動き・変化の過程」。</p>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">Toshi went <b>into</b> the girls' restroom by mistake.</div>
-          <div class="ja">トシは間違えて女子トイレに入ってしまった。（内部への移動）</div>
-        </div>
-        <div class="ex">
-          <div class="en">The kid crashed <b>into</b> the fence.</div>
-          <div class="ja">子供がフェンスに突っ込んだ。（ぶつかる）</div>
-        </div>
-        <div class="ex">
-          <div class="en">I'm sure your son will grow <b>into</b> a fine young man.</div>
-          <div class="ja">きっと息子さんは立派な若者に成長しますよ。（変化）</div>
-        </div>
-      </div>
-
-      <div class="sub-label">重要フレーズ</div>
-      <div class="phrases">
-        <div class="phrase">
-          <div class="ph-en">get into / run into / bump into</div>
-          <div class="ph-ja">〜に入る・〜になる / 偶然出会う / ぶつかる・偶然出会う</div>
-          <div class="ph-ex">I <b>bumped into</b> one of my old school classmates at Tokyo Disneyland.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">change into / turn into</div>
-          <div class="ph-ja">〜に変わる</div>
-          <div class="ph-ex">The tadpole will change <b>into</b> a frog.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">burst into</div>
-          <div class="ph-ja">突然〜し始める</div>
-          <div class="ph-ex">The teacher shouted at her and she <b>burst into</b> tears.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">go into detail / take into consideration</div>
-          <div class="ph-ja">詳しく説明する / 考慮に入れる</div>
-          <div class="ph-ex">I always got <b>into</b> trouble at junior high school.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== OF ==================== -->
-  <div class="prep-card" id="of">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#1A1A10;">🔗</div>
-      <div class="prep-title">
-        <h2>OF</h2>
-        <div class="meaning">〜の（X of Y = YのX）</div>
-        <div class="core-image">基本イメージ：明確化（XとYをつなぐ）</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">ofは「X of Y」= YのX。XがYの内容や性質を明確化する。「部分・属性・材料・関係」など幅広く使われる。</p>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">a cup <b>of</b> tea / a piece <b>of</b> apple pie</div>
-          <div class="ja">一杯のお茶 / アップルパイ一切れ（部分・量）</div>
-        </div>
-        <div class="ex">
-          <div class="en">the last chapter <b>of</b> the book</div>
-          <div class="ja">本の最終章（全体・部分）</div>
-        </div>
-        <div class="ex">
-          <div class="en">a man <b>of</b> courage / a woman <b>of</b> compassion</div>
-          <div class="ja">勇気のある男性 / 思いやりのある女性（性質）</div>
-        </div>
-        <div class="ex">
-          <div class="en">This is an issue <b>of</b> great importance.</div>
-          <div class="ja">これは非常に重要な問題だ。</div>
-        </div>
-      </div>
-
-      <div class="sub-label">重要フレーズ</div>
-      <div class="phrases">
-        <div class="phrase">
-          <div class="ph-en">be sure of / be aware of / be proud of</div>
-          <div class="ph-ja">〜を確信している / 〜に気づいている / 〜を誇りに思う</div>
-          <div class="ph-ex">I'm <b>sure of</b> your success.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">be informed of / inform A of B</div>
-          <div class="ph-ja">〜を知らされる / AにBを知らせる</div>
-          <div class="ph-ex">My brother informed me <b>of</b> the news.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">It's kind of you / It's so kind of you</div>
-          <div class="ph-ja">ご親切にありがとう</div>
-          <div class="ph-ex">It's <b>so kind of</b> you to help me.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== ON ==================== -->
-  <div class="prep-card" id="on">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#1A1E10;">📌</div>
-      <div class="prep-title">
-        <h2>ON</h2>
-        <div class="meaning">〜の上に・〜に接触して</div>
-        <div class="core-image">基本イメージ：上に乗っている（接触）</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">onは「表面に接触している」。上だけでなく、壁・天井・川沿い・路線など「接触」していればon。また「継続・進行中」の意味も重要。</p>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">Put your homework <b>on</b> my desk.</div>
-          <div class="ja">宿題を私の机の上に置いてください。（上に接触）</div>
-        </div>
-        <div class="ex">
-          <div class="en">My school is <b>on</b> the Chiyoda Line.</div>
-          <div class="ja">私の学校は千代田線沿いにある。（路線に接触）</div>
-        </div>
-        <div class="ex">
-          <div class="en">He's gone to Vietnam <b>on</b> business.</div>
-          <div class="ja">彼は仕事でベトナムに出かけています。（進行中）</div>
-        </div>
-        <div class="ex">
-          <div class="en">Spiders live <b>on</b> flies.</div>
-          <div class="ja">クモはハエを食べて生きています。（食べて生きる）</div>
-        </div>
-      </div>
-
-      <div class="sub-label">重要フレーズ</div>
-      <div class="phrases">
-        <div class="phrase">
-          <div class="ph-en">on the go / on the phone / on television</div>
-          <div class="ph-ja">忙しく動き回って / 電話中 / テレビで</div>
-          <div class="ph-ex">Teachers are always <b>on the go</b>.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">on one's own / by oneself</div>
-          <div class="ph-ja">一人で・自分だけで</div>
-          <div class="ph-ex">I prefer to study <b>on my own</b>.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">be based on / depend on / count on / rely on</div>
-          <div class="ph-ja">〜に基づく / 〜に頼る / 〜を頼りにする</div>
-          <div class="ph-ex">Today's class is <b>based on</b> a true story. I know I can <b>count on</b> my teammates.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">insist on / concentrate on</div>
-          <div class="ph-ja">〜を主張する / 〜に集中する</div>
-          <div class="ph-ex">I think it's OK to put pressure <b>on</b> students.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">on time / in time / at times</div>
-          <div class="ph-ja">時間通りに / 間に合って / 時々</div>
-          <div class="ph-ex">I promise I won't be late for class from now <b>on</b>.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">impose on / be keen on</div>
-          <div class="ph-ja">〜に負担をかける / 〜が好き・熱中している</div>
-          <div class="ph-ex">I'm <b>not keen on</b> J-Pops.</div>
-        </div>
-      </div>
-
-      <div class="note">
-        <div class="note-title">💡 「点」が省略されるとき — at, on, in の時間表現</div>
-        <p>
-          <span class="en">at</span> → 「点」 → at 7:30（7時30分に）, at noon, at midnight, at night<br>
-          <span class="en">on</span> → 「接触」→ on Monday（月曜日に）, on Sunday afternoon<br>
-          <span class="en">in</span> → 「容器」→ in February（2月に）, in 2009（2009年に）, in the morning/evening
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== OVER ==================== -->
-  <div class="prep-card" id="over">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#1A1010;">🌉</div>
-      <div class="prep-title">
-        <h2>OVER</h2>
-        <div class="meaning">〜の上に・〜以上・終わって</div>
-        <div class="core-image">基本イメージ：上に円弧を描く</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">overは「上に円弧」。覆いかぶさる・超える・向こうへ越える・繰り返すという感覚。</p>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">Our school motto can be seen <b>over</b> the main entrance.</div>
-          <div class="ja">校訓は正面玄関の上に見える。（覆うように上に）</div>
-        </div>
-        <div class="ex">
-          <div class="en">Most of my teachers are <b>over</b> 40.</div>
-          <div class="ja">先生のほとんどが40歳以上だ。（〜以上）</div>
-        </div>
-        <div class="ex">
-          <div class="en">All my team fell <b>over</b> in the tug-of-war game.</div>
-          <div class="ja">綱引きで私のチームは全員倒れた。（転がる）</div>
-        </div>
-        <div class="ex">
-          <div class="en">She got <b>over</b> the breakup with her boyfriend.</div>
-          <div class="ja">彼女は彼氏との別れを乗り越えた。（困難を越える）</div>
-        </div>
-      </div>
-
-      <div class="sub-label">重要フレーズ</div>
-      <div class="phrases">
-        <div class="phrase">
-          <div class="ph-en">be over / get over</div>
-          <div class="ph-ja">終わる・終わっている / 乗り越える・回復する</div>
-          <div class="ph-ex">This homework is terrible. Do it <b>over</b>. （やり直して）</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">turn over / look over / run over / take over</div>
-          <div class="ph-ja">裏返す / 目を通す / ひく / 引き継ぐ</div>
-          <div class="ph-ex">Turn <b>over</b> the page, everyone.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">all over (the world)</div>
-          <div class="ph-ja">世界中に</div>
-          <div class="ph-ex">We have students from <b>all over</b> the world at my school.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== THROUGH ==================== -->
-  <div class="prep-card" id="through">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#101A1A;">🚇</div>
-      <div class="prep-title">
-        <h2>THROUGH</h2>
-        <div class="meaning">〜を通して・〜を通り抜けて</div>
-        <div class="core-image">基本イメージ：トンネルを通り抜ける</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">throughは「トンネルを通って出てくる」イメージ。空間・時間・手段、始まりから終わりまで「貫通」する感覚。</p>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">I taught my dog to jump <b>through</b> a hoop.</div>
-          <div class="ja">犬に輪をくぐってジャンプすることを教えた。（通り抜け）</div>
-        </div>
-        <div class="ex">
-          <div class="en">I passed the exam <b>through</b> hard work.</div>
-          <div class="ja">一生懸命勉強して試験に合格した。（手段）</div>
-        </div>
-        <div class="ex">
-          <div class="en">We prepared for the school festival <b>all through</b> the night.</div>
-          <div class="ja">夜通し文化祭の準備をした。（〜の期間全体）</div>
-        </div>
-      </div>
-
-      <div class="sub-label">重要フレーズ</div>
-      <div class="phrases">
-        <div class="phrase">
-          <div class="ph-en">go through</div>
-          <div class="ph-ja">〜を経験する・通過する・詳しく調べる</div>
-          <div class="ph-ex">Kie's going <b>through</b> a bad time at school.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">get through / put through / fall through</div>
-          <div class="ph-ja">〜を終わらせる / 電話を取り次ぐ / 失敗する</div>
-          <div class="ph-ex">Could you put me <b>through</b> to the Principal, please?</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== TO ==================== -->
-  <div class="prep-card" id="to">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#0F1E10;">👉</div>
-      <div class="prep-title">
-        <h2>TO</h2>
-        <div class="meaning">〜へ・〜に（向かって）</div>
-        <div class="core-image">基本イメージ：指し示す・向かう</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">toは「指し示す・向かう」。方向・受け手・比較・接触などに使う。</p>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">I went <b>to</b> the ball game with my Dad.</div>
-          <div class="ja">お父さんと野球の試合に行った。（向かう）</div>
-        </div>
-        <div class="ex">
-          <div class="en">Attach a recent photo <b>to</b> the university application form.</div>
-          <div class="ja">最近の写真を大学の申込書に貼り付けてください。（接触・くっつける）</div>
-        </div>
-        <div class="ex">
-          <div class="en">I love dancing <b>to</b> hip-hop music.</div>
-          <div class="ja">私はヒップホップの音楽に合わせて踊るのが大好き。（合わせて）</div>
-        </div>
-        <div class="ex">
-          <div class="en">I prefer music <b>to</b> math.</div>
-          <div class="ja">私は数学より音楽の方が好き。（比較）</div>
-        </div>
-      </div>
-
-      <div class="sub-label">重要フレーズ</div>
-      <div class="phrases">
-        <div class="phrase">
-          <div class="ph-en">listen to / get to / apply to</div>
-          <div class="ph-ja">〜を聞く / 〜に到達する / 〜に申し込む・適用する</div>
-          <div class="ph-ex">I listened <b>to</b> my iPod on the way to school. When I go to university, I want to <b>apply to</b> a company in Kyoto.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">stick to / keep to</div>
-          <div class="ph-ja">〜にくっつく・固執する / 〜を守る</div>
-          <div class="ph-ex">You think the rules regarding school uniforms don't <b>apply to</b> you?</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">to the best of one's knowledge</div>
-          <div class="ph-ja">知る限りでは</div>
-          <div class="ph-ex"><b>To the best of my knowledge</b>, the TOEIC test is held 8 times a year.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">to the point</div>
-          <div class="ph-ja">要点を突いた・簡潔な</div>
-          <div class="ph-ex">Your conclusion must be short and <b>to the point</b>.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">to a certain extent</div>
-          <div class="ph-ja">ある程度まで</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== TOWARD ==================== -->
-  <div class="prep-card" id="toward">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#0F1A10;">🧭</div>
-      <div class="prep-title">
-        <h2>TOWARD(S)</h2>
-        <div class="meaning">〜の方向へ</div>
-        <div class="core-image">基本イメージ：方向専用の前置詞</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">towardは「〜の方向へ」。toが到達を示すのに対し、towardは方向を示すだけで到達しなくてよい。</p>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">I saw Mayu heading <b>towards</b> the library.</div>
-          <div class="ja">真由が図書館に向かって歩いているのを見た。</div>
-        </div>
-      </div>
-
-      <div class="note">
-        <div class="note-title">💡 forward / backward / homeward</div>
-        <p>-ward は「方向を示す」。forward（前方に）、backward（後ろに）、homeward（家の方向に）など。</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== UNDER ==================== -->
-  <div class="prep-card" id="under">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#1A1010;">⬇️</div>
-      <div class="prep-title">
-        <h2>UNDER</h2>
-        <div class="meaning">〜の下に・〜以下・〜中（進行中）</div>
-        <div class="core-image">基本イメージ：下に・未完成</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">underは「下に」。物理的な下だけでなく、年齢・数量が「以下」、「進行中・未完成」という意味も持つ。</p>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">I found my cell phone <b>under</b> my school bag.</div>
-          <div class="ja">学校のカバンの下にスマホを見つけた。（物理的な下）</div>
-        </div>
-        <div class="ex">
-          <div class="en">You're <b>under</b> 20, you're not supposed to drink.</div>
-          <div class="ja">あなたは20歳以下なので、飲酒はいけません。（年齢以下）</div>
-        </div>
-        <div class="ex">
-          <div class="en">Our new school gym is now <b>under</b> construction.</div>
-          <div class="ja">学校の新しい体育館は現在建設中です。（進行中・未完成）</div>
-        </div>
-        <div class="ex">
-          <div class="en">I'm afraid my son has fallen <b>under</b> the influence of some bad boys.</div>
-          <div class="ja">息子が悪い子たちの影響を受けているようで心配です。（影響下に）</div>
-        </div>
-      </div>
-
-      <div class="sub-label">重要フレーズ</div>
-      <div class="phrases">
-        <div class="phrase">
-          <div class="ph-en">under construction / under repair / under discussion / under way</div>
-          <div class="ph-ja">建設中 / 修理中 / 審議中 / 進行中</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">under no circumstances / under the circumstances</div>
-          <div class="ph-ja">いかなる場合も〜ない / この状況では</div>
-          <div class="ph-ex"><b>Under no circumstances</b> should you use a cell phone in class.</div>
-        </div>
-      </div>
-
-      <div class="compare">
-        <div class="compare-title">🔄 UNDER / BELOW / UNDERNEATH / BENEATH</div>
-        <div class="compare-row">
-          <div class="compare-item">
-            <div class="ci-word">UNDER</div>
-            <div class="ci-desc">最も一般的。下に・以下・進行中</div>
-          </div>
-          <div class="compare-item">
-            <div class="ci-word">BELOW</div>
-            <div class="ci-desc">高さが低い（基準より下）</div>
-            <div class="ci-ex">below the knee</div>
-          </div>
-          <div class="compare-item">
-            <div class="ci-word">BENEATH</div>
-            <div class="ci-desc">文語的・格式ある表現</div>
-            <div class="ci-ex">They danced beneath a starlit sky.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== WITH ==================== -->
-  <div class="prep-card" id="with">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#101A1A;">🤝</div>
-      <div class="prep-title">
-        <h2>WITH</h2>
-        <div class="meaning">〜と一緒に・〜を持って</div>
-        <div class="core-image">基本イメージ：つながり（一緒に・材料・手段）</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">withのイメージは「つながり」。一緒にいること・道具・材料・状態の付帯（〜しながら）など。</p>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">Do you want to go out <b>with</b> me?</div>
-          <div class="ja">私とデートしたいですか？（一緒に）</div>
-        </div>
-        <div class="ex">
-          <div class="en">She ran out of the classroom <b>with</b> tears streaming down her face.</div>
-          <div class="ja">彼女は涙を流しながら教室から走り出た。（〜しながら：付帯状況）</div>
-        </div>
-        <div class="ex">
-          <div class="en">I tried to eat fish <b>with</b> chopsticks, but I failed miserably.</div>
-          <div class="ja">箸で魚を食べようとしたが、みじめに失敗した。（手段・道具）</div>
-        </div>
-      </div>
-
-      <div class="sub-label">重要フレーズ</div>
-      <div class="phrases">
-        <div class="phrase">
-          <div class="ph-en">compare with / compete with / agree with</div>
-          <div class="ph-ja">〜と比べる / 〜と競う / 〜に同意する・〜に合う</div>
-          <div class="ph-ex">For once, I <b>agree with</b> you!</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">be familiar with / be popular with</div>
-          <div class="ph-ja">〜に詳しい・〜に親しんでいる / 〜に人気がある</div>
-          <div class="ph-ex">How come you are so popular <b>with</b> the girls?</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">have words with / have a word with</div>
-          <div class="ph-ja">〜とロ論する / 〜と話す</div>
-          <div class="ph-ex">I had <b>words with</b> my daughter again about the way she dresses.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">What's the matter with you?</div>
-          <div class="ph-ja">どうしたの？何があったの？</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">provide with / fill with / be filled with</div>
-          <div class="ph-ja">〜を提供する / 〜でいっぱいにする</div>
-          <div class="ph-ex">She played the piano <b>with</b> such ease.</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">cope with / deal with / find fault with</div>
-          <div class="ph-ja">〜に対処する / 〜を扱う / 〜のあら探しをする</div>
-          <div class="ph-ex">How are your children coping <b>with</b> the divorce?</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== WITHOUT ==================== -->
-  <div class="prep-card" id="without">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#1A101A;">🚫</div>
-      <div class="prep-title">
-        <h2>WITHOUT</h2>
-        <div class="meaning">〜なしで・〜せずに</div>
-        <div class="core-image">基本イメージ：つながりがない</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">I can't believe they went to karaoke <b>without</b> me.</div>
-          <div class="ja">私を抜きにしてカラオケに行ったなんて信じられない。</div>
-        </div>
-        <div class="ex">
-          <div class="en">It goes <b>without</b> saying that a good education helps get a good job.</div>
-          <div class="ja">良い教育が良い仕事を得る助けになることは言うまでもない。</div>
-        </div>
-      </div>
-
-      <div class="sub-label">重要フレーズ</div>
-      <div class="phrases">
-        <div class="phrase">
-          <div class="ph-en">it goes without saying that ...</div>
-          <div class="ph-ja">〜は言うまでもない</div>
-        </div>
-        <div class="phrase">
-          <div class="ph-en">without saying</div>
-          <div class="ph-ja">〜せずに</div>
-          <div class="ph-ex">He left <b>without saying</b> goodbye.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== WITHIN ==================== -->
-  <div class="prep-card" id="within">
-    <div class="prep-header">
-      <div class="prep-icon" style="background:#1A101A;">🎯</div>
-      <div class="prep-title">
-        <h2>WITHIN</h2>
-        <div class="meaning">〜以内に・〜の範囲内で</div>
-        <div class="core-image">基本イメージ：範囲内</div>
-      </div>
-    </div>
-    <div class="prep-body">
-      <div class="sub-label">核心イメージ</div>
-      <p style="color:#A1A1AA;font-size:0.9rem;">withinは「範囲内・境界内」。時間・距離・能力などの「〜以内」を表す。</p>
-
-      <div class="sub-label">例文</div>
-      <div class="examples">
-        <div class="ex">
-          <div class="en">If you're not here <b>within</b> 5 minutes, I'm leaving.</div>
-          <div class="ja">5分以内にここに来なければ、私は出発します。</div>
-        </div>
-        <div class="ex">
-          <div class="en">There's no smoking <b>within</b> the school grounds.</div>
-          <div class="ja">学校の校内では禁煙です。</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-</div><!-- .section -->
-
-<!-- BONUS SECTION -->
-<div style="max-width:900px;margin:0 auto 60px;padding:0 16px;">
-  <div style="background:linear-gradient(135deg,#1E3A5F,#0F172A);border:1px solid #3B82F6;border-radius:16px;padding:32px;">
-    <h2 style="color:#F59E0B;font-size:1.2rem;font-weight:900;margin-bottom:20px;letter-spacing:0.05em;">📚 まとめ — 前置詞の選び方チートシート</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
-      <div style="background:rgba(0,0,0,0.3);border-radius:10px;padding:16px;">
-        <div style="color:#93C5FD;font-weight:700;margin-bottom:8px;">🕐 時間</div>
-        <div style="color:#D4D4D8;font-size:0.85rem;line-height:2;">
-          <b style="color:#F59E0B;">at</b> → 点（at 7, at noon）<br>
-          <b style="color:#F59E0B;">on</b> → 日（on Monday, on April 29）<br>
-          <b style="color:#F59E0B;">in</b> → 期間（in 2025, in March, in the morning）<br>
-          <b style="color:#F59E0B;">for</b> → 期間の長さ（for 3 years）<br>
-          <b style="color:#F59E0B;">during</b> → 特定期間中（during summer）<br>
-          <b style="color:#F59E0B;">by</b> → 〜までに（by Friday）<br>
-          <b style="color:#F59E0B;">until</b> → 〜まで（継続）
-        </div>
-      </div>
-      <div style="background:rgba(0,0,0,0.3);border-radius:10px;padding:16px;">
-        <div style="color:#93C5FD;font-weight:700;margin-bottom:8px;">📍 場所・位置</div>
-        <div style="color:#D4D4D8;font-size:0.85rem;line-height:2;">
-          <b style="color:#F59E0B;">at</b> → 一点（at the station）<br>
-          <b style="color:#F59E0B;">in</b> → 空間内（in Tokyo, in the box）<br>
-          <b style="color:#F59E0B;">on</b> → 接触（on the table, on the wall）<br>
-          <b style="color:#F59E0B;">above/over</b> → 上（高さ/円弧）<br>
-          <b style="color:#F59E0B;">under/below</b> → 下<br>
-          <b style="color:#F59E0B;">in front of</b> → 前<br>
-          <b style="color:#F59E0B;">behind</b> → 後ろ
-        </div>
-      </div>
-      <div style="background:rgba(0,0,0,0.3);border-radius:10px;padding:16px;">
-        <div style="color:#93C5FD;font-weight:700;margin-bottom:8px;">🚀 移動・方向</div>
-        <div style="color:#D4D4D8;font-size:0.85rem;line-height:2;">
-          <b style="color:#F59E0B;">to</b> → 目的地へ（to Tokyo）<br>
-          <b style="color:#F59E0B;">toward</b> → 方向（toward the library）<br>
-          <b style="color:#F59E0B;">into</b> → 中へ入る（into the room）<br>
-          <b style="color:#F59E0B;">from</b> → 起点から（from Tokyo）<br>
-          <b style="color:#F59E0B;">through</b> → 通り抜けて（through the tunnel）<br>
-          <b style="color:#F59E0B;">across</b> → 横切って（across the river）<br>
-          <b style="color:#F59E0B;">along</b> → 沿って（along the beach）
-        </div>
-      </div>
+    <div class="sub-label">重要フレーズ</div>
+    <div class="phrases">
+      <div class="phrase"><div class="ph-en">🎲 come across</div><div class="ph-ja">偶然出会う・〜な印象を与える</div><div class="ph-ex">I <b>came across</b> my graduation album this morning.</div></div>
+      <div class="phrase"><div class="ph-en">📋 across the board</div><div class="ph-ja">全体的に・全面的に</div><div class="ph-ex">The economic crisis has hit businesses <b>across the board</b>.</div></div>
     </div>
   </div>
 </div>
 
+<!-- ====== AFTER ====== -->
+<div class="prep-card" id="after">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="30" r="10" fill="#F9A8D4" stroke="#EC4899" stroke-width="2"/>
+        <circle cx="50" cy="30" r="10" fill="#FECDD3" stroke="#F43F5E" stroke-width="2"/>
+        <text x="35" y="20" text-anchor="middle" font-size="9" fill="#831843" font-weight="bold">1→2</text>
+        <path d="M32 30 L38 30" stroke="#EC4899" stroke-width="3" marker-end="url(#arr)"/>
+        <defs><marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#EC4899"/></marker></defs>
+        <text x="35" y="58" text-anchor="middle" font-size="8.5" fill="#831843" font-weight="bold">後→ついていく</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>AFTER ⏩</h2>
+      <div class="meaning">〜の後・〜を追って</div>
+      <span class="core-tag">💡 核心：後ろから→ついていく</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">This is a painting <b>after</b> Picasso.</div><div class="ja">これはピカソの画風で描かれた絵です。（模倣）</div></div>
+      <div class="ex"><div class="en">Can you look <b>after</b> my son while I'm away?</div><div class="ja">外出中、息子の世話をしてもらえますか？</div></div>
+    </div>
+    <div class="sub-label">重要フレーズ</div>
+    <div class="phrases">
+      <div class="phrase"><div class="ph-en">👶 look after</div><div class="ph-ja">〜の世話をする</div></div>
+      <div class="phrase"><div class="ph-en">👨‍👧 name ... after</div><div class="ph-ja">〜にちなんで名付ける</div><div class="ph-ex">We <b>named</b> our daughter <b>after</b> her grandmother.</div></div>
+      <div class="phrase"><div class="ph-en">👨‍👩 take after</div><div class="ph-ja">（親に）似ている</div><div class="ph-ex">Do you <b>take after</b> your Mom or your Dad?</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== AGAINST ====== -->
+<div class="prep-card" id="against">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="15,35 35,10 35,60" fill="#FCA5A5" stroke="#EF4444" stroke-width="2"/>
+        <polygon points="55,35 35,10 35,60" fill="#FCA5A5" stroke="#EF4444" stroke-width="2"/>
+        <text x="35" y="67" text-anchor="middle" font-size="8" fill="#7F1D1D" font-weight="bold">向かい合う力</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>AGAINST ❌</h2>
+      <div class="meaning">〜に反対して・〜にぶつかって</div>
+      <span class="core-tag">💡 核心：向かい合う力／反対</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">He tripped and hit his head <b>against</b> a desk.</div><div class="ja">彼はつまずいて机に頭をぶつけた。</div></div>
+      <div class="ex"><div class="en">He's been <b>against</b> the plan from the start.</div><div class="ja">彼は最初からその計画に反対している。</div></div>
+      <div class="ex"><div class="en">Save money <b>against</b> a rainy day.</div><div class="ja">いざというときのためにお金を貯めておこう。（備えて）</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== ALONG ====== -->
+<div class="prep-card" id="along">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 38 Q35 20 60 38" stroke="#34D399" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <rect x="5" y="40" width="60" height="6" rx="3" fill="#6EE7B7"/>
+        <circle cx="45" cy="28" r="7" fill="#10B981"/>
+        <text x="35" y="60" text-anchor="middle" font-size="8.5" fill="#065F46" font-weight="bold">沿って進む</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>ALONG 🛤️</h2>
+      <div class="meaning">〜に沿って</div>
+      <span class="core-tag">💡 核心：細長いものに沿う</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">I took my dog for a walk <b>along</b> the beach.</div><div class="ja">犬をビーチに沿って散歩させた。</div></div>
+      <div class="ex"><div class="en">There's an excellent restaurant <b>along</b> this street.</div><div class="ja">この道沿いに素晴らしいレストランがある。</div></div>
+    </div>
+    <div class="sub-label">重要フレーズ</div>
+    <div class="phrases">
+      <div class="phrase"><div class="ph-en">⏳ all along</div><div class="ph-ja">最初からずっと</div><div class="ph-ex">You knew <b>all along</b> who was bullying me, didn't you?</div></div>
+      <div class="phrase"><div class="ph-en">🤝 get along (with)</div><div class="ph-ja">〜と仲良くやっていく</div><div class="ph-ex">How are you getting <b>along</b> with your new school?</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== AMONG ====== -->
+<div class="prep-card" id="among">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="25" cy="25" r="10" fill="#C4B5FD" stroke="#8B5CF6" stroke-width="2"/>
+        <circle cx="45" cy="25" r="10" fill="#C4B5FD" stroke="#8B5CF6" stroke-width="2"/>
+        <circle cx="25" cy="45" r="10" fill="#C4B5FD" stroke="#8B5CF6" stroke-width="2"/>
+        <circle cx="45" cy="45" r="10" fill="#C4B5FD" stroke="#8B5CF6" stroke-width="2"/>
+        <circle cx="35" cy="35" r="8" fill="#7C3AED" stroke="#fff" stroke-width="2"/>
+        <text x="35" y="67" text-anchor="middle" font-size="8" fill="#3B0764" font-weight="bold">集団の中</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>AMONG 👥</h2>
+      <div class="meaning">〜の中に・〜のあいだに（3者以上）</div>
+      <span class="core-tag">💡 核心：ごちゃごちゃした集団の中</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">It'll be tough to spot her <b>among</b> all these people.</div><div class="ja">この人たちの中で彼女を見つけるのは難しい。</div></div>
+      <div class="ex"><div class="en">He is <b>among</b> the best golfers in the world.</div><div class="ja">彼は世界最高のゴルファーの一人だ。</div></div>
+    </div>
+    <div class="compare"><div class="compare-title">🔄 BETWEEN vs AMONG — ここが大事！</div><div class="compare-row"><div class="compare-item"><div class="ci-word">BETWEEN ↔️</div><div class="ci-desc">2者間（明確に区別）</div><div class="ci-ex">2 monkeys <b>between</b> the trees（木と木のあいだに2匹）</div></div><div class="compare-item"><div class="ci-word">AMONG 🔵</div><div class="ci-desc">集団の中（ごちゃごちゃ）</div><div class="ci-ex">2 monkeys <b>among</b> the trees（木の中に2匹が混じっている）</div></div></div></div>
+  </div>
+</div>
+
+<!-- ====== AROUND ====== -->
+<div class="prep-card" id="around">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="35" cy="35" r="25" fill="none" stroke="#F97316" stroke-width="4"/>
+        <circle cx="35" cy="35" r="7" fill="#F97316"/>
+        <circle cx="35" cy="10" r="5" fill="#FB923C"/>
+        <circle cx="57" cy="48" r="5" fill="#FB923C"/>
+        <circle cx="13" cy="48" r="5" fill="#FB923C"/>
+        <text x="35" y="68" text-anchor="middle" font-size="8.5" fill="#7C2D12" font-weight="bold">まわり</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>AROUND / ROUND 🔄</h2>
+      <div class="meaning">〜のまわりに・約</div>
+      <span class="core-tag">💡 核心：まわり → about と同じ！</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">We sat <b>around</b> the kotatsu to keep warm.</div><div class="ja">暖かくするためにこたつの周りに座った。</div></div>
+      <div class="ex"><div class="en">We got back <b>around</b> midnight.</div><div class="ja">夜中の12時ごろ帰宅した。（約）</div></div>
+    </div>
+    <div class="sub-label">重要フレーズ</div>
+    <div class="phrases">
+      <div class="phrase"><div class="ph-en">🔓 get around</div><div class="ph-ja">問題を回避する・うまく解決する</div><div class="ph-ex">Most kids know how to get <b>around</b> their parents!</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== AT ====== -->
+<div class="prep-card" id="at">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <line x1="5" y1="35" x2="65" y2="35" stroke="#CBD5E1" stroke-width="2"/>
+        <line x1="35" y1="5" x2="35" y2="65" stroke="#CBD5E1" stroke-width="2"/>
+        <circle cx="35" cy="35" r="10" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2"/>
+        <circle cx="35" cy="35" r="3" fill="#fff"/>
+        <text x="35" y="66" text-anchor="middle" font-size="8.5" fill="#1E3A8A" font-weight="bold">点（ピンポイント）</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>AT 📍</h2>
+      <div class="meaning">〜で・〜に・〜を（点を指す）</div>
+      <span class="core-tag">💡 核心：点（ピンポイント）</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">基本イメージ</div>
+    <p style="color:#475569;font-size:0.9rem;">at は「点」。場所の一点・時刻の一点・速度・価格など、ある一点を示す。</p>
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">I got ripped off <b>at</b> that restaurant.</div><div class="ja">あのレストランでぼったくられた。（場所の一点）</div></div>
+      <div class="ex"><div class="en">He was driving <b>at</b> 120kph when he crashed.</div><div class="ja">時速120キロで運転中に衝突した。（速度）</div></div>
+      <div class="ex"><div class="en">You become an adult <b>at</b> 20 in Japan.</div><div class="ja">日本では20歳で成人になる。（年齢）</div></div>
+    </div>
+    <div class="sub-label">重要フレーズ</div>
+    <div class="phrases">
+      <div class="phrase"><div class="ph-en">⚡ at once</div><div class="ph-ja">すぐに / 同時に</div><div class="ph-ex">Come back <b>at once</b>!</div></div>
+      <div class="phrase"><div class="ph-en">🕐 at times / at a time</div><div class="ph-ja">時々 / 一度に</div><div class="ph-ex">The doctor will see you one <b>at a time</b>.</div></div>
+      <div class="phrase"><div class="ph-en">1️⃣ at first → at last</div><div class="ph-ja">最初は → ついに・やっと</div><div class="ph-ex"><b>At first</b> she cried, but <b>at last</b> she smiled.</div></div>
+      <div class="phrase"><div class="ph-en">📊 at best / at least / at most / at worst</div><div class="ph-ja">せいぜい / 少なくとも / 多くても / 最悪</div></div>
+      <div class="phrase"><div class="ph-en">🎯 be good at / look at / laugh at</div><div class="ph-ja">〜が得意 / 〜を見る / 〜を笑う</div><div class="ph-ex">She is really <b>good at</b> English.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== BEFORE ====== -->
+<div class="prep-card" id="before">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="22" cy="35" r="14" fill="#FCD34D" stroke="#F59E0B" stroke-width="2"/>
+        <text x="22" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#78350F">1</text>
+        <circle cx="52" cy="35" r="10" fill="#FDE68A" stroke="#FCD34D" stroke-width="2"/>
+        <text x="52" y="40" text-anchor="middle" font-size="12" font-weight="bold" fill="#B45309">2</text>
+        <text x="35" y="63" text-anchor="middle" font-size="8.5" fill="#78350F" font-weight="bold">順序が前</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>BEFORE 1️⃣</h2>
+      <div class="meaning">〜の前に・〜より先に</div>
+      <span class="core-tag">💡 核心：順序が前</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">I often go jogging <b>before</b> breakfast.</div><div class="ja">私はよく朝食前にジョギングをする。</div></div>
+      <div class="ex"><div class="en">Ladies <b>before</b> gentlemen.</div><div class="ja">紳士より先に女性を。（順序）</div></div>
+      <div class="ex"><div class="en">The police officer spoke <b>before</b> the entire school.</div><div class="ja">警察官が全校生徒の前で話した。</div></div>
+    </div>
+    <div class="compare"><div class="compare-title">🔄 BEFORE vs IN FRONT OF</div><div class="compare-row"><div class="compare-item"><div class="ci-word">BEFORE</div><div class="ci-desc">時間的・順序的な「前」（場所にも使えるが主に時間）</div></div><div class="compare-item"><div class="ci-word">IN FRONT OF</div><div class="ci-desc">物理的な場所の「前」</div><div class="ci-ex">Wait for me <b>in front of</b> the theater.</div></div></div></div>
+  </div>
+</div>
+
+<!-- ====== BEHIND ====== -->
+<div class="prep-card" id="behind">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="35" r="14" fill="#FECDD3" stroke="#F43F5E" stroke-width="2"/>
+        <rect x="12" y="22" width="20" height="30" rx="4" fill="#FDA4AF" stroke="#F43F5E" stroke-width="2"/>
+        <text x="22" y="40" text-anchor="middle" font-size="9" fill="#881337" font-weight="bold">前</text>
+        <text x="50" y="40" text-anchor="middle" font-size="9" fill="#881337" font-weight="bold">後ろ</text>
+        <text x="35" y="63" text-anchor="middle" font-size="8.5" fill="#881337" font-weight="bold">後ろに・遅れて</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>BEHIND 🔙</h2>
+      <div class="meaning">〜の後ろに・〜に遅れて</div>
+      <span class="core-tag">💡 核心：後ろに・遅れて</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">My cat loves to hide <b>behind</b> the curtains.</div><div class="ja">私の猫はカーテンの後ろに隠れるのが大好き。</div></div>
+      <div class="ex"><div class="en">I have no idea what's <b>behind</b> his change of attitude.</div><div class="ja">彼の態度が変わった裏に何があるのかわからない。</div></div>
+      <div class="ex"><div class="en">I'm always <b>behind</b> with my homework.</div><div class="ja">私はいつも宿題が遅れている。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== BETWEEN ====== -->
+<div class="prep-card" id="between">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="15" cy="35" r="12" fill="#A5F3FC" stroke="#06B6D4" stroke-width="2"/>
+        <circle cx="55" cy="35" r="12" fill="#A5F3FC" stroke="#06B6D4" stroke-width="2"/>
+        <rect x="27" y="28" width="16" height="14" rx="3" fill="#22D3EE" stroke="#0891B2" stroke-width="2"/>
+        <text x="35" y="39" text-anchor="middle" font-size="8" fill="#164E63" font-weight="bold">間</text>
+        <text x="35" y="62" text-anchor="middle" font-size="8.5" fill="#155E75" font-weight="bold">2者間のあいだ</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>BETWEEN ↔️</h2>
+      <div class="meaning">〜のあいだに（2者間）</div>
+      <span class="core-tag">💡 核心：2者間に挟まれた「あいだ」</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">Let's share the responsibilities <b>between</b> the six of us.</div><div class="ja">6人で責任を分担しよう。</div></div>
+      <div class="ex"><div class="en"><b>Between</b> you and me, I don't like him at all.</div><div class="ja">ここだけの話だけど、私は彼が全然好きじゃない。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== BEYOND ====== -->
+<div class="prep-card" id="beyond">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <line x1="30" y1="10" x2="30" y2="60" stroke="#6EE7B7" stroke-width="4" stroke-linecap="round"/>
+        <path d="M38 35 L60 35" stroke="#10B981" stroke-width="3" marker-end="url(#arr2)" stroke-linecap="round"/>
+        <defs><marker id="arr2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#10B981"/></marker></defs>
+        <text x="18" y="38" text-anchor="middle" font-size="8" fill="#065F46" font-weight="bold">限界</text>
+        <text x="35" y="66" text-anchor="middle" font-size="8" fill="#064E3B" font-weight="bold">越えていく</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>BEYOND 🌅</h2>
+      <div class="meaning">〜を越えて・向こうに</div>
+      <span class="core-tag">💡 核心：限界・境界を越えた向こう</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">The ship disappeared <b>beyond</b> the horizon.</div><div class="ja">船が地平線の向こうに消えた。</div></div>
+    </div>
+    <div class="sub-label">重要フレーズ</div>
+    <div class="phrases">
+      <div class="phrase"><div class="ph-en">🤯 beyond description / comprehension / repair / recognition / doubt</div><div class="ph-ja">言葉では表現できない / 理解を超えた / 修理不能 / 見る影もない / 疑う余地なし</div><div class="ph-ex">My old school has changed <b>beyond recognition</b>.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== BY ====== -->
+<div class="prep-card" id="by">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="28" width="60" height="14" rx="7" fill="#FDE68A" stroke="#F59E0B" stroke-width="2"/>
+        <circle cx="28" cy="35" r="9" fill="#F59E0B" stroke="#D97706" stroke-width="2"/>
+        <text x="28" y="40" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">★</text>
+        <text x="58" y="40" text-anchor="middle" font-size="9" fill="#92400E" font-weight="bold">→</text>
+        <text x="35" y="60" text-anchor="middle" font-size="8.5" fill="#78350F" font-weight="bold">そば・手段・期限</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>BY 🔧</h2>
+      <div class="meaning">〜によって・〜のそばに・〜までに</div>
+      <span class="core-tag">💡 核心：そばに → 手段・期限</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">I know a great coffee shop <b>by</b> my office.</div><div class="ja">職場のそばに素晴らしいカフェがある。（そば）</div></div>
+      <div class="ex"><div class="en">I go to school <b>by</b> bicycle.</div><div class="ja">自転車で学校へ行く。（手段）</div></div>
+      <div class="ex"><div class="en">If I'm not back <b>by</b> 10 p.m., my parents will kill me!</div><div class="ja">夜10時までに戻らないと親に怒られる！（〜までに）</div></div>
+    </div>
+    <div class="sub-label">重要フレーズ</div>
+    <div class="phrases">
+      <div class="phrase"><div class="ph-en">🎲 by chance / by accident / by mistake</div><div class="ph-ja">偶然に / 事故で / 間違えて</div></div>
+      <div class="phrase"><div class="ph-en">🚶 side by side / step by step / little by little</div><div class="ph-ja">並んで / 一歩一歩 / 少しずつ</div><div class="ph-ex">My TOEIC score is improving <b>little by little</b>.</div></div>
+      <div class="phrase"><div class="ph-en">☕ come by / drop by</div><div class="ph-ja">立ち寄る</div><div class="ph-ex">I'll <b>drop by</b> for a coffee tomorrow.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== DURING ====== -->
+<div class="prep-card" id="during">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="28" width="54" height="14" rx="7" fill="#E0F2FE" stroke="#38BDF8" stroke-width="2"/>
+        <circle cx="35" cy="35" r="8" fill="#0EA5E9"/>
+        <text x="35" y="39" text-anchor="middle" font-size="9" fill="#fff" font-weight="bold">✦</text>
+        <text x="8" y="22" font-size="8" fill="#0369A1" font-weight="bold">|←</text>
+        <text x="50" y="22" font-size="8" fill="#0369A1" font-weight="bold">→|</text>
+        <text x="35" y="60" text-anchor="middle" font-size="8" fill="#075985" font-weight="bold">期間の中で起こる</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>DURING ⏱️</h2>
+      <div class="meaning">〜のあいだに（特定期間中）</div>
+      <span class="core-tag">💡 核心：特定の期間の中で何かが起こる</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">I had a part-time job <b>during</b> the holidays.</div><div class="ja">休暇のあいだにバイトをしていた。</div></div>
+    </div>
+    <div class="compare"><div class="compare-title">🔄 FOR vs DURING — ここが紛らわしい！</div><div class="compare-row"><div class="compare-item"><div class="ci-word">FOR ⏳</div><div class="ci-desc">期間の長さ（数字が来る）</div><div class="ci-ex">I did volunteer work <b>for</b> 3 weeks.</div></div><div class="compare-item"><div class="ci-word">DURING 🗓️</div><div class="ci-desc">特定・既知の期間の中</div><div class="ci-ex">I did volunteer work <b>during</b> the summer.</div></div></div></div>
+  </div>
+</div>
+
+<!-- ====== FOR ====== -->
+<div class="prep-card" id="for">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="35" r="10" fill="#86EFAC" stroke="#22C55E" stroke-width="2"/>
+        <line x1="32" y1="35" x2="52" y2="35" stroke="#22C55E" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="52,28 65,35 52,42" fill="#16A34A"/>
+        <text x="35" y="60" text-anchor="middle" font-size="8.5" fill="#14532D" font-weight="bold">向かって・ために</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>FOR 🎯</h2>
+      <div class="meaning">〜のために・〜に向かって</div>
+      <span class="core-tag">💡 核心：向かって・ために</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">The train left <b>for</b> Osaka.</div><div class="ja">電車は大阪に向かって出発した。</div></div>
+      <div class="ex"><div class="en">I'm dying <b>for</b> an ice-cold drink.</div><div class="ja">冷たい飲み物が欲しくて死にそう。（切望）</div></div>
+      <div class="ex"><div class="en">I've been at this school <b>for</b> 3 years.</div><div class="ja">この学校に3年間います。（期間）</div></div>
+    </div>
+    <div class="sub-label">重要フレーズ</div>
+    <div class="phrases">
+      <div class="phrase"><div class="ph-en">🌧️ for a rainy day</div><div class="ph-ja">いざというときのために</div><div class="ph-ex">Let's keep this money <b>for a rainy day</b>.</div></div>
+      <div class="phrase"><div class="ph-en">🔍 look for / search for / wait for</div><div class="ph-ja">〜を探す / 〜を探す / 〜を待つ</div></div>
+      <div class="phrase"><div class="ph-en">❓ What ... for?</div><div class="ph-ja">何のために？なぜ？</div><div class="ph-ex">What did you say that <b>for</b>?</div></div>
+      <div class="phrase"><div class="ph-en">💪 stand for</div><div class="ph-ja">〜を意味する・支持する</div><div class="ph-ex">What does ASEAN <b>stand for</b>?</div></div>
+      <div class="phrase"><div class="ph-en">📋 be responsible for</div><div class="ph-ja">〜に責任がある</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FROM ====== -->
+<div class="prep-card" id="from">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="18" cy="35" r="10" fill="#FCA5A5" stroke="#EF4444" stroke-width="2"/>
+        <line x1="30" y1="35" x2="60" y2="35" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="60,28 70,35 60,42" fill="#DC2626"/>
+        <text x="18" y="53" text-anchor="middle" font-size="8" fill="#7F1D1D" font-weight="bold">起点</text>
+        <text x="35" y="62" text-anchor="middle" font-size="8.5" fill="#7F1D1D" font-weight="bold">起点から離れる</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>FROM 🚀</h2>
+      <div class="meaning">〜から・〜より</div>
+      <span class="core-tag">💡 核心：起点から離れる</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">Our flight leaves <b>from</b> Terminal 2.</div><div class="ja">便はターミナル2から出発します。</div></div>
+      <div class="ex"><div class="en">Cheese is made <b>from</b> milk.</div><div class="ja">チーズは牛乳から作られる。（原料）</div></div>
+      <div class="ex"><div class="en">I can't tell diet coke <b>from</b> ordinary coke.</div><div class="ja">ダイエットコーラと普通のコーラを区別できない。</div></div>
+    </div>
+    <div class="sub-label">重要フレーズ</div>
+    <div class="phrases">
+      <div class="phrase"><div class="ph-en">📱 hear from</div><div class="ph-ja">〜から連絡がある</div></div>
+      <div class="phrase"><div class="ph-en">🚫 prevent A from B / refrain from</div><div class="ph-ja">AがBするのを防ぐ / 〜を控える</div><div class="ph-ex">My broken arm <b>prevented</b> me <b>from</b> taking part in the final.</div></div>
+      <div class="phrase"><div class="ph-en">🔍 judging from</div><div class="ph-ja">〜から判断すると</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== IN ====== -->
+<div class="prep-card" id="in">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="15" width="50" height="45" rx="8" fill="#DBEAFE" stroke="#3B82F6" stroke-width="3"/>
+        <circle cx="35" cy="38" r="12" fill="#3B82F6"/>
+        <text x="35" y="43" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">IN</text>
+        <text x="35" y="10" text-anchor="middle" font-size="8.5" fill="#1E40AF" font-weight="bold">容器の中</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>IN 📦</h2>
+      <div class="meaning">〜の中に・〜に（容器・空間・期間）</div>
+      <span class="core-tag">💡 核心：容器の中（立体・空間）</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">There's ice cream <b>in</b> the fridge.</div><div class="ja">冷蔵庫の中にアイスクリームがある。</div></div>
+      <div class="ex"><div class="en">I'll be back <b>in</b> 5 days.</div><div class="ja">5日後に戻ります。（〜後）</div></div>
+      <div class="ex"><div class="en">I can swim 50 meters <b>in</b> less than 22 seconds.</div><div class="ja">22秒以内に50メートル泳げる。</div></div>
+    </div>
+    <div class="sub-label">重要フレーズ</div>
+    <div class="phrases">
+      <div class="phrase"><div class="ph-en">📝 fill in / hand in / give in</div><div class="ph-ja">記入する / 提出する / 諦める</div></div>
+      <div class="phrase"><div class="ph-en">💥 break in / drop in</div><div class="ph-ja">押し入る / 立ち寄る</div></div>
+      <div class="phrase"><div class="ph-en">🙏 believe in</div><div class="ph-ja">〜の存在を信じる・信頼する</div></div>
+    </div>
+    <div class="note"><div class="note-title">💡 時間の at / on / in</div><p><span class="en">at</span>＝点（at 7, at noon）｜<span class="en">on</span>＝日（on Monday）｜<span class="en">in</span>＝期間（in March, in 2025, in the morning）</p></div>
+  </div>
+</div>
+
+<!-- ====== INTO ====== -->
+<div class="prep-card" id="into">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <rect x="28" y="15" width="34" height="45" rx="8" fill="#D1FAE5" stroke="#34D399" stroke-width="2"/>
+        <line x1="8" y1="37" x2="38" y2="37" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="38,30 52,37 38,44" fill="#059669"/>
+        <text x="35" y="65" text-anchor="middle" font-size="8.5" fill="#064E3B" font-weight="bold">外→中へ移動・変化</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>INTO 🚪</h2>
+      <div class="meaning">〜の中へ・〜に変わって</div>
+      <span class="core-tag">💡 核心：外から内部への移動・変化</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">Toshi went <b>into</b> the girls' restroom by mistake.</div><div class="ja">トシは間違えて女子トイレに入ってしまった。</div></div>
+      <div class="ex"><div class="en">The kid crashed <b>into</b> the fence.</div><div class="ja">子供がフェンスに突っ込んだ。</div></div>
+      <div class="ex"><div class="en">I'm sure your son will grow <b>into</b> a fine young man.</div><div class="ja">きっと息子さんは立派な若者に成長しますよ。（変化）</div></div>
+    </div>
+    <div class="sub-label">重要フレーズ</div>
+    <div class="phrases">
+      <div class="phrase"><div class="ph-en">🎲 get into / run into / bump into</div><div class="ph-ja">〜に入る / 偶然出会う / ぶつかる・偶然出会う</div></div>
+      <div class="phrase"><div class="ph-en">💥 burst into (tears / laughter)</div><div class="ph-ja">突然〜し始める（泣く・笑う）</div></div>
+      <div class="phrase"><div class="ph-en">🦋 change into / turn into</div><div class="ph-ja">〜に変わる</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== OF ====== -->
+<div class="prep-card" id="of">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="22" width="26" height="26" rx="6" fill="#FCD34D" stroke="#F59E0B" stroke-width="2"/>
+        <text x="18" y="39" text-anchor="middle" font-size="10" font-weight="bold" fill="#78350F">X</text>
+        <text x="35" y="38" text-anchor="middle" font-size="11" fill="#D97706" font-weight="bold">の</text>
+        <rect x="40" y="22" width="26" height="26" rx="6" fill="#FEF3C7" stroke="#FCD34D" stroke-width="2"/>
+        <text x="53" y="39" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400E">Y</text>
+        <text x="35" y="62" text-anchor="middle" font-size="8.5" fill="#78350F" font-weight="bold">X of Y = YのX</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>OF 🔗</h2>
+      <div class="meaning">〜の（X of Y = YのX）</div>
+      <span class="core-tag">💡 核心：XとYをつないで明確化</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">a cup <b>of</b> tea / a piece <b>of</b> apple pie</div><div class="ja">一杯のお茶 / アップルパイ一切れ</div></div>
+      <div class="ex"><div class="en">a man <b>of</b> courage / a woman <b>of</b> compassion</div><div class="ja">勇気のある男性 / 思いやりのある女性</div></div>
+      <div class="ex"><div class="en">This is an issue <b>of</b> great importance.</div><div class="ja">これは非常に重要な問題だ。</div></div>
+    </div>
+    <div class="sub-label">重要フレーズ</div>
+    <div class="phrases">
+      <div class="phrase"><div class="ph-en">😊 It's kind of you / It's generous of you</div><div class="ph-ja">ご親切にありがとう / 気前がいいですね</div></div>
+      <div class="phrase"><div class="ph-en">✅ be sure of / be aware of / be proud of</div><div class="ph-ja">〜を確信 / 〜に気づく / 〜を誇りに思う</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== ON ====== -->
+<div class="prep-card" id="on">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="48" width="54" height="8" rx="4" fill="#86EFAC" stroke="#22C55E" stroke-width="2"/>
+        <circle cx="35" cy="33" r="13" fill="#4ADE80" stroke="#16A34A" stroke-width="2"/>
+        <text x="35" y="37" text-anchor="middle" font-size="9" fill="#fff" font-weight="bold">接触</text>
+        <text x="35" y="65" text-anchor="middle" font-size="8.5" fill="#14532D" font-weight="bold">上に接触している</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>ON 📌</h2>
+      <div class="meaning">〜の上に・〜に接触して</div>
+      <span class="core-tag">💡 核心：表面に接触（上だけじゃない！）</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">Put your homework <b>on</b> my desk.</div><div class="ja">宿題を私の机の上に置いて。（接触）</div></div>
+      <div class="ex"><div class="en">My school is <b>on</b> the Chiyoda Line.</div><div class="ja">私の学校は千代田線沿いにある。（路線に接触）</div></div>
+      <div class="ex"><div class="en">He's gone to Vietnam <b>on</b> business.</div><div class="ja">彼は仕事でベトナムに出かけている。（進行中）</div></div>
+    </div>
+    <div class="sub-label">重要フレーズ</div>
+    <div class="phrases">
+      <div class="phrase"><div class="ph-en">🏃 on the go / on the phone / on TV</div><div class="ph-ja">忙しく動いて / 電話中 / テレビで</div></div>
+      <div class="phrase"><div class="ph-en">💪 on one's own</div><div class="ph-ja">一人で・自分だけで</div><div class="ph-ex">I prefer to study <b>on my own</b>.</div></div>
+      <div class="phrase"><div class="ph-en">🏛️ be based on / depend on / count on</div><div class="ph-ja">〜に基づく / 〜に頼る / 〜を頼りにする</div></div>
+      <div class="phrase"><div class="ph-en">⏰ on time vs in time</div><div class="ph-ja">時間通りに vs 間に合って</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== OVER ====== -->
+<div class="prep-card" id="over">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 50 Q35 10 62 50" stroke="#F97316" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <rect x="5" y="52" width="60" height="8" rx="4" fill="#FED7AA" stroke="#F97316" stroke-width="2"/>
+        <polygon points="55,35 62,50 48,50" fill="#EA580C"/>
+        <text x="35" y="68" text-anchor="middle" font-size="8.5" fill="#7C2D12" font-weight="bold">上に円弧・越える</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>OVER 🌉</h2>
+      <div class="meaning">〜の上に・越えて・終わって</div>
+      <span class="core-tag">💡 核心：上に円弧を描く</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">Our school motto can be seen <b>over</b> the main entrance.</div><div class="ja">校訓が正面玄関の上に見える。</div></div>
+      <div class="ex"><div class="en">Most of my teachers are <b>over</b> 40.</div><div class="ja">先生のほとんどが40歳以上だ。（〜以上）</div></div>
+      <div class="ex"><div class="en">She got <b>over</b> the breakup with her boyfriend.</div><div class="ja">彼女は彼氏との別れを乗り越えた。</div></div>
+    </div>
+    <div class="sub-label">重要フレーズ</div>
+    <div class="phrases">
+      <div class="phrase"><div class="ph-en">🔁 do over / turn over / look over</div><div class="ph-ja">やり直す / 裏返す / 目を通す</div></div>
+      <div class="phrase"><div class="ph-en">🌍 all over the world</div><div class="ph-ja">世界中に</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== THROUGH ====== -->
+<div class="prep-card" id="through">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <rect x="22" y="10" width="26" height="50" rx="6" fill="#E0E7FF" stroke="#6366F1" stroke-width="2"/>
+        <rect x="29" y="10" width="12" height="50" rx="0" fill="#EEF2FF"/>
+        <line x1="5" y1="35" x2="65" y2="35" stroke="#6366F1" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="58,28 68,35 58,42" fill="#4F46E5"/>
+        <text x="35" y="68" text-anchor="middle" font-size="8.5" fill="#312E81" font-weight="bold">トンネルを通る</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>THROUGH 🚇</h2>
+      <div class="meaning">〜を通して・通り抜けて</div>
+      <span class="core-tag">💡 核心：トンネルを通り抜ける</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">I taught my dog to jump <b>through</b> a hoop.</div><div class="ja">犬に輪をくぐってジャンプすることを教えた。</div></div>
+      <div class="ex"><div class="en">I passed the exam <b>through</b> hard work.</div><div class="ja">一生懸命勉強して試験に合格した。（手段）</div></div>
+    </div>
+    <div class="sub-label">重要フレーズ</div>
+    <div class="phrases">
+      <div class="phrase"><div class="ph-en">💪 go through</div><div class="ph-ja">〜を経験する・通過する</div><div class="ph-ex">Kie's going <b>through</b> a bad time at school.</div></div>
+      <div class="phrase"><div class="ph-en">📞 get through / put through / fall through</div><div class="ph-ja">終わらせる / 電話を取り次ぐ / 失敗する</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== TO ====== -->
+<div class="prep-card" id="to">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="15" cy="35" r="8" fill="#BBF7D0" stroke="#22C55E" stroke-width="2"/>
+        <line x1="25" y1="35" x2="50" y2="35" stroke="#22C55E" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="50,27 63,35 50,43" fill="#16A34A"/>
+        <circle cx="58" cy="35" r="2" fill="#fff"/>
+        <text x="35" y="60" text-anchor="middle" font-size="8.5" fill="#14532D" font-weight="bold">指し示す・向かう</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>TO 👉</h2>
+      <div class="meaning">〜へ・〜に（向かって）</div>
+      <span class="core-tag">💡 核心：指し示す・向かう（到達する）</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">I went <b>to</b> the ball game with my Dad.</div><div class="ja">お父さんと野球の試合に行った。</div></div>
+      <div class="ex"><div class="en">Attach a recent photo <b>to</b> the application form.</div><div class="ja">最近の写真を申込書に貼り付けてください。（くっつける）</div></div>
+      <div class="ex"><div class="en">I prefer music <b>to</b> math.</div><div class="ja">数学より音楽の方が好き。（比較）</div></div>
+    </div>
+    <div class="sub-label">重要フレーズ</div>
+    <div class="phrases">
+      <div class="phrase"><div class="ph-en">🎵 listen to / talk to / speak to</div><div class="ph-ja">〜を聞く / 〜と話す</div></div>
+      <div class="phrase"><div class="ph-en">🎯 to the point</div><div class="ph-ja">要点を突いた・簡潔な</div></div>
+      <div class="phrase"><div class="ph-en">📚 to the best of one's knowledge</div><div class="ph-ja">知る限りでは</div></div>
+    </div>
+    <div class="compare"><div class="compare-title">🔄 TO vs TOWARD(S)</div><div class="compare-row"><div class="compare-item"><div class="ci-word">TO 👉</div><div class="ci-desc">目的地へ（到達する）</div><div class="ci-ex">I went <b>to</b> the library.（図書館に着いた）</div></div><div class="compare-item"><div class="ci-word">TOWARD 🧭</div><div class="ci-desc">方向（到達しなくてよい）</div><div class="ci-ex">I was heading <b>toward</b> the library.（図書館方向に向かっていた）</div></div></div></div>
+  </div>
+</div>
+
+<!-- ====== TOWARD ====== -->
+<div class="prep-card" id="toward">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="30" width="60" height="10" rx="5" fill="#FEF9C3" stroke="#EAB308" stroke-width="2"/>
+        <polygon points="40,18 65,35 40,52" fill="#EAB308"/>
+        <circle cx="20" cy="35" r="8" fill="#FDE047"/>
+        <text x="35" y="63" text-anchor="middle" font-size="8.5" fill="#713F12" font-weight="bold">方向専用</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>TOWARD(S) 🧭</h2>
+      <div class="meaning">〜の方向へ</div>
+      <span class="core-tag">💡 核心：方向を示す（到達不要）</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">I saw Mayu heading <b>towards</b> the library.</div><div class="ja">真由が図書館に向かって歩いているのを見た。</div></div>
+    </div>
+    <div class="note"><div class="note-title">💡 -ward は「方向」を示す</div><p>forward（前方に）、backward（後ろに）、homeward（家の方向に）など。</p></div>
+  </div>
+</div>
+
+<!-- ====== UNDER ====== -->
+<div class="prep-card" id="under">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="18" width="54" height="8" rx="4" fill="#BFDBFE" stroke="#3B82F6" stroke-width="2"/>
+        <circle cx="35" cy="45" r="13" fill="#93C5FD" stroke="#2563EB" stroke-width="2"/>
+        <line x1="35" y1="28" x2="35" y2="32" stroke="#2563EB" stroke-width="3" stroke-dasharray="3 2"/>
+        <text x="35" y="49" text-anchor="middle" font-size="9" fill="#1E3A8A" font-weight="bold">下</text>
+        <text x="35" y="66" text-anchor="middle" font-size="8.5" fill="#1E3A8A" font-weight="bold">下・以下・進行中</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>UNDER ⬇️</h2>
+      <div class="meaning">〜の下に・〜以下・〜中（進行中）</div>
+      <span class="core-tag">💡 核心：下に・未完成・進行中</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">I found my cell phone <b>under</b> my school bag.</div><div class="ja">カバンの下にスマホを見つけた。（物理的に下）</div></div>
+      <div class="ex"><div class="en">You're <b>under</b> 20, you're not supposed to drink.</div><div class="ja">20歳以下なので飲酒はダメ。（以下）</div></div>
+      <div class="ex"><div class="en">Our new school gym is now <b>under</b> construction.</div><div class="ja">新しい体育館は現在建設中です。（進行中・未完成）</div></div>
+    </div>
+    <div class="sub-label">重要フレーズ</div>
+    <div class="phrases">
+      <div class="phrase"><div class="ph-en">🚧 under construction / under repair / under discussion</div><div class="ph-ja">建設中 / 修理中 / 審議中</div></div>
+      <div class="phrase"><div class="ph-en">🚫 under no circumstances</div><div class="ph-ja">いかなる場合も〜ない</div></div>
+    </div>
+    <div class="compare"><div class="compare-title">🔄 UNDER / BELOW / BENEATH</div><div class="compare-row"><div class="compare-item"><div class="ci-word">UNDER ⬇️</div><div class="ci-desc">最も一般的。物の下・以下・進行中</div></div><div class="compare-item"><div class="ci-word">BELOW 📉</div><div class="ci-desc">高さが低い（基準より下）</div><div class="ci-ex">below the knee</div></div><div class="compare-item"><div class="ci-word">BENEATH 📜</div><div class="ci-desc">格式ある文語的表現</div><div class="ci-ex">beneath a starlit sky</div></div></div></div>
+  </div>
+</div>
+
+<!-- ====== WITH ====== -->
+<div class="prep-card" id="with">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="22" cy="30" r="12" fill="#F9A8D4" stroke="#EC4899" stroke-width="2"/>
+        <circle cx="48" cy="30" r="12" fill="#F9A8D4" stroke="#EC4899" stroke-width="2"/>
+        <path d="M28 36 Q35 46 42 36" stroke="#BE185D" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <text x="35" y="63" text-anchor="middle" font-size="8.5" fill="#831843" font-weight="bold">つながり・一緒に</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>WITH 🤝</h2>
+      <div class="meaning">〜と一緒に・〜を持って</div>
+      <span class="core-tag">💡 核心：つながり（一緒・道具・状態）</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">Do you want to go out <b>with</b> me?</div><div class="ja">私とデートしたいですか？（一緒に）</div></div>
+      <div class="ex"><div class="en">She ran out of the classroom <b>with</b> tears streaming down her face.</div><div class="ja">彼女は涙を流しながら教室から走り出た。（〜しながら）</div></div>
+      <div class="ex"><div class="en">I tried to eat fish <b>with</b> chopsticks.</div><div class="ja">箸で魚を食べようとした。（道具・手段）</div></div>
+    </div>
+    <div class="sub-label">重要フレーズ</div>
+    <div class="phrases">
+      <div class="phrase"><div class="ph-en">⚖️ compare with / compete with / agree with</div><div class="ph-ja">〜と比べる / 〜と競う / 〜に同意する</div></div>
+      <div class="phrase"><div class="ph-en">😊 be familiar with / be popular with</div><div class="ph-ja">〜に詳しい / 〜に人気がある</div></div>
+      <div class="phrase"><div class="ph-en">🗣️ have words with</div><div class="ph-ja">〜と口論する</div></div>
+      <div class="phrase"><div class="ph-en">🆘 cope with / deal with</div><div class="ph-ja">〜に対処する / 〜を扱う</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== WITHOUT ====== -->
+<div class="prep-card" id="without">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="22" cy="30" r="12" fill="#FCA5A5" stroke="#EF4444" stroke-width="2"/>
+        <circle cx="48" cy="30" r="12" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="2" stroke-dasharray="4 3"/>
+        <line x1="28" y1="44" x2="42" y2="44" stroke="#9CA3AF" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="35" y="63" text-anchor="middle" font-size="8.5" fill="#6B7280" font-weight="bold">つながりなし</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>WITHOUT 🚫</h2>
+      <div class="meaning">〜なしで・〜せずに</div>
+      <span class="core-tag">💡 核心：with の逆（つながりがない）</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">I can't believe they went to karaoke <b>without</b> me.</div><div class="ja">私を抜きにしてカラオケに行ったなんて信じられない。</div></div>
+      <div class="ex"><div class="en">It goes <b>without</b> saying that good education helps get a good job.</div><div class="ja">良い教育が良い仕事につながることは言うまでもない。</div></div>
+    </div>
+    <div class="sub-label">重要フレーズ</div>
+    <div class="phrases">
+      <div class="phrase"><div class="ph-en">💬 it goes without saying that ...</div><div class="ph-ja">〜は言うまでもない</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== WITHIN ====== -->
+<div class="prep-card" id="within">
+  <div class="prep-header">
+    <div class="illus">
+      <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="35" cy="35" r="28" fill="none" stroke="#A5B4FC" stroke-width="3" stroke-dasharray="6 4"/>
+        <circle cx="35" cy="35" r="18" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="2"/>
+        <circle cx="35" cy="35" r="8" fill="#8B5CF6"/>
+        <text x="35" y="67" text-anchor="middle" font-size="8.5" fill="#3B0764" font-weight="bold">範囲内</text>
+      </svg>
+    </div>
+    <div class="prep-title">
+      <h2>WITHIN 🎯</h2>
+      <div class="meaning">〜以内に・〜の範囲内で</div>
+      <span class="core-tag">💡 核心：範囲・境界の内側</span>
+    </div>
+  </div>
+  <div class="prep-body">
+    <div class="sub-label">例文</div>
+    <div class="examples">
+      <div class="ex"><div class="en">If you're not here <b>within</b> 5 minutes, I'm leaving.</div><div class="ja">5分以内に来なければ出発します。</div></div>
+      <div class="ex"><div class="en">There's no smoking <b>within</b> the school grounds.</div><div class="ja">学校の校内では禁煙です。</div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .section -->
+
+<!-- CHEAT SHEET -->
+<div style="padding:0 16px 20px;">
+<div class="cheat">
+  <h2>📋 まとめチートシート — 前置詞の選び方</h2>
+  <div class="cheat-grid">
+    <div class="cheat-box">
+      <h3>🕐 時間の使い分け</h3>
+      <p>
+        <b>at</b> → 点（at 7, at noon）<br>
+        <b>on</b> → 日（on Monday, on April 29）<br>
+        <b>in</b> → 期間（in 2025, in March, in the morning）<br>
+        <b>for</b> → 長さ（for 3 years）<br>
+        <b>during</b> → 特定期間中（during summer）<br>
+        <b>by</b> → 〜までに（by Friday）
+      </p>
+    </div>
+    <div class="cheat-box">
+      <h3>📍 場所・位置</h3>
+      <p>
+        <b>at</b> → 一点（at the station）<br>
+        <b>in</b> → 空間内（in Tokyo, in the box）<br>
+        <b>on</b> → 接触（on the table, on the wall）<br>
+        <b>above / over</b> → 上<br>
+        <b>under / below</b> → 下<br>
+        <b>in front of</b> → 前 ｜ <b>behind</b> → 後ろ
+      </p>
+    </div>
+    <div class="cheat-box">
+      <h3>🚀 移動・方向</h3>
+      <p>
+        <b>to</b> → 目的地へ（到達する）<br>
+        <b>toward</b> → 方向（到達不要）<br>
+        <b>into</b> → 中へ入る<br>
+        <b>from</b> → 起点から<br>
+        <b>through</b> → 通り抜けて<br>
+        <b>across</b> → 横切って
+      </p>
+    </div>
+  </div>
+</div>
+</div>
+
 <footer>
-  <p style="color:#6B7280;">英語前置詞 完全攻略講座 — Atsu's English</p>
-  <p style="margin-top:4px;color:#4B5563;font-size:0.75rem;">参考資料をもとに構成・加筆しました</p>
+  <span class="footer-emoji">🌟</span>
+  <p style="font-weight:700;color:#374151;">英語前置詞 完全攻略講座</p>
+  <p style="margin-top:4px;color:#9CA3AF;font-size:0.8rem;">Atsu's English — 前置詞をイメージで攻略！</p>
 </footer>
 
 </body>
